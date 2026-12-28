@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Bedding HPGL Measure V29</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:#193843;font:14px/1.45 system-ui,sans-serif}header{background:#102f38;color:#fff;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}h1,h2,h3,p{margin:0}h1{font-size:22px}h2{font-size:16px}h3{font-size:14px}small,.sub{color:#4b6871;font-size:12px}header small{color:#b5e2d7}main{max-width:1900px;margin:auto;padding:12px}.card{background:#fff;border:1px solid #d0dfe4;border-radius:10px;min-width:0}.bar,.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar,.pad{padding:10px}.stack{display:grid;gap:8px;align-content:start}.grow{flex:1}.layout{display:grid;grid-template-columns: minmax(245px,320px) minmax(0,1fr) minmax(235px,290px);gap:10px;margin:10px 0;align-items:start}button,input,select{font:inherit;color:inherit;max-width:100%;border:1px solid #b6c9ce;background:#fff;border-radius:6px;padding:5px 8px}button{font-weight:650;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),button[aria-pressed=true]{background:#dbf1e9;border-color:#008276}.primary{background:#00695b;color:white}.primary:hover:not(:disabled){background:#005243;color:#fff}:focus-visible{outline:2px solid #008276;outline-offset:1px}.draw{position:relative;border-block:1px solid #d7e4e8;background:#f7fbfc;height:clamp(370px,64vh,760px)}canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}canvas.grab{cursor:grabbing}.drop{display:none;position:absolute;inset:8px;place-items:center;background:#e0f5eef2;border:2px dashed #08735f;border-radius:11px;pointer-events:none;font-weight:700;color:#00695b;text-align:center}.draw.empty .drop{display:grid;inset:34% 12%;background:#f3fcf9}.draw.hot .drop{display:grid;inset:8px;background:#dff5ee}.chip{padding:6px 8px;border-radius:6px;background:#e9f6f0;overflow-wrap:anywhere}.warn{background:#fff1d9;color:#653600}.scroll{overflow:auto;max-height:370px}.side .scroll{max-height:64vh}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap}th,td{border-bottom:1px solid #dce7ec;padding:6px 8px;text-align:left}th{background:#eaf4f1;position:sticky;top:0;z-index:1}.side table{table-layout:fixed;white-space:normal}.side th:first-child{width:54%}.side select,.fbtn{width:100%;font-size:12px;padding:5px 4px}.fbtn{background:transparent;border:0;overflow-wrap:anywhere;text-align:left}.active td{background:#e4f5ee}.divider{border-top:1px solid #dce7ec;padding-top:8px}summary{cursor:pointer;font-weight:650}dl{margin:0}dl div{display:flex;justify-content:space-between;gap:5px;padding:5px 7px;background:#eff7f5;border-radius:5px}dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}.edgeList,#topList{max-height:165px;overflow:auto}.edgeList button,#topList button{font-size:12px;text-align:left}.bom thead tr:first-child th{height:34px}.bom thead tr:nth-child(2) th{top:34px}.bom th,.bom td{border-right:1px solid #d7e6eb;text-align:center}.bom .item{position:sticky;left:0;z-index:2;background:#eaf4f1;font-weight:700}.bom th.item{z-index:3}.bom input{width:87px;text-align:center;background:transparent;border-color:transparent}.bom input:focus{border-color:#008276;background:#fff}.g0{background:#dff2ea}.g1{background:#e7eff9}.g2{background:#f7eee1}.g3{background:#ece7f6}.g4{background:#e6f4f5}.left{color:#007d70}.right{color:#6a44a7}.wide{width:100%}#unit{width:90px}[hidden]{display:none!important}@media(max-width:1120px){.layout{grid-template-columns:minmax(220px,275px) minmax(0,1fr)}.metrics{grid-column:1/-1}}@media(max-width:710px){.layout{grid-template-columns:minmax(0,1fr)}.side .scroll{max-height:200px}.draw{height:55vh;min-height:290px}}
+.traceValue{color:#00695b;background:#e6f6ef;padding:5px 9px;min-width:72px;text-decoration:underline;text-underline-offset:3px} 
+.layout{grid-template-columns:clamp(238px,23vw,330px) minmax(0,1fr);align-items:stretch;gap:12px;margin:12px 0}.layout>.side{min-height:0;contain:size;display:flex;flex-direction:column;overflow:hidden}.side .scroll{flex:1 1 0;min-height:0;max-height:none;overscroll-behavior:contain;scrollbar-gutter:stable}.side h2{border-bottom:1px solid #e3ecee}.drawing .draw{height:clamp(380px,60vh,740px);min-height:0}.drawing h2{min-width:105px}.measureTools,.resultDetails{border-top:1px solid #dce7ec}.measureTools{padding-top:6px}.measureControls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:7px;padding-top:0;border:0}.resultArea{overflow:hidden}.resultArea>.scroll{max-width:100%}.resultDetails>summary{padding:10px}.detailContent{padding:0 10px 10px}.partSummary{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+@media(max-width:900px){.layout{grid-template-columns:clamp(155px,30vw,235px) minmax(0,1fr);gap:8px}.drawing h2{flex-basis:100%}}
+@media(max-width:560px){main{padding:7px}.layout{grid-template-columns:minmax(102px,29%) minmax(0,1fr);gap:6px}.side h2,.side th,.side td{padding:5px 3px}.side th{font-size:10px;overflow-wrap:anywhere}.side th:first-child{width:48%}.side .fbtn,.side select{font-size:10px;padding:3px 1px}.drawing .draw{height:clamp(295px,51vh,460px)}.drawing>.bar{padding:6px;gap:5px}.drawing>.bar button,.drawing>.bar select{font-size:11px;padding:4px}.partSummary{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.resultActions{justify-content:flex-end}#browse{font-size:16px;padding:10px 24px;border-radius:8px}
+.calcWrap{display:flex;align-items:center;gap:8px;font-weight:650;min-width:260px}.calcWrap input{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:15px;padding:7px 10px}
+#calcOut{font-size:16px;color:#00695b;min-width:90px}#calcOut.err{color:#a33a1c}
+.bom td[data-v]{cursor:pointer}.bom td[data-v]:hover{background:#eef8f4}
+.fbtn2{border:0;background:transparent;padding:0 4px;margin-left:4px;font-size:13px;cursor:pointer}.fbtn2.on{color:#fff;background:#00695b;border-radius:4px}
+.filterPop{position:fixed;z-index:50;background:#fff;border:1px solid #b6c9ce;border-radius:8px;box-shadow:0 8px 28px #0003;padding:10px;width:250px;display:grid;gap:8px}
+.filterPop .list{max-height:240px;overflow:auto;display:grid;gap:3px;border:1px solid #e1eaee;border-radius:6px;padding:6px}.filterPop label{display:flex;gap:6px;align-items:center;font-weight:400}
+.measureTotal{cursor:pointer}
+.calcBar{display:flex;align-items:center;gap:6px;min-width:240px}.calcBar input{flex:1;min-width:120px;font-family:ui-monospace,Consolas,monospace;font-size:14px;padding:6px 9px}
+.rulerBar{display:flex;align-items:center;gap:4px}#measure{display:grid;place-items:center;padding:4px 8px}#measure[aria-pressed=true]{background:#00695b;color:#fff;border-color:#00695b}
+#measureTotal{font-weight:700;color:#97400b;min-width:0;white-space:nowrap}#measureTotal:empty{display:none}#undo,#clear{padding:4px 7px}#undo:disabled,#clear:disabled{display:none}
+</style></head><body><header><div><h1>Bedding HPGL Measure</h1><small>V29</small></div><small>OFFLINE · INCH</small></header><main>
+<div class="card bar"><button class="primary" id="browse">Chọn file…</button><input accept=".hpgl,.plx,.plt,.hpg,.hp2,.txt,.prn,.gl" hidden="" id="files" multiple="" type="file"/><label>Lọc file <input id="filter" placeholder="Tên file / Item" type="search"/></label><label hidden="">Marker <select id="page"></select></label><label hidden="">Bút <select id="pen"></select></label><details hidden=""><summary>Thiết lập tỉ lệ</summary><div class="flex"><label>Đơn vị tọa độ/in <input id="unit" max="100000000" min="0.000001" step="any" type="number" value="1016"/></label><button id="apply">Áp dụng tỉ lệ</button></div></details></div>
+<div class="layout"><aside class="card side"><h2 class="pad">File đã mở</h2><div class="scroll"><table><thead><tr><th>Tên file</th><th>Bedding Parts</th></tr></thead><tbody id="fileRows"></tbody></table></div></aside>
+<section class="card drawing"><div class="bar"><h2>Sơ đồ marker</h2><div class="calcBar grow"><input id="calc" aria-label="Thanh cộng nhanh" placeholder="Bấm vào số để cộng, ví dụ =42.75+42.37" autocomplete="off" spellcheck="false"/><strong id="calcOut" aria-live="polite"></strong><button id="calcClear" type="button" title="Xóa công thức">✕</button></div><div class="rulerBar"><button id="measure" type="button" aria-pressed="false" title="Thước đo nhiều điểm: bấm để bắt đầu chọn điểm đo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="7" width="21" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 7v4M9 7v2.5M12.5 7v4M16 7v2.5M19.5 7v4" stroke="currentColor" stroke-width="1.6"/></svg></button><span id="measureTotal" class="measureTotal"></span><button id="undo" type="button" title="Lùi 1 điểm">↶</button><button id="clear" type="button" title="Xóa điểm đo">✕</button></div><button id="fit">Vừa khung</button><button aria-label="Thu nhỏ" id="minus">−</button><button aria-label="Phóng to" id="plus">+</button><button aria-pressed="false" hidden="" id="pick">Chọn nét part</button><button aria-pressed="false" hidden="" id="framePick" title="Bấm vào nét gần nhất để đổi trạng thái khung marker">Đánh dấu/bỏ khung</button><button aria-pressed="false" id="mergePick" title="Tự ghép theo hai đường nét đứt nếu xác định được một cặp phù hợp" type="button">Ghép sơ đồ</button><button aria-pressed="false" hidden="" id="symbolPick" title="Chọn nét không thuộc viền part">Đánh dấu ký hiệu</button><label hidden="">Độ dài cạnh <select id="scope"><option value="compact">Gọn · part đang chọn</option><option value="full">Đầy đủ · part đang chọn</option><option value="all">Tất cả cạnh marker</option><option value="off">Ẩn</option></select></label><label hidden=""><input id="showbox" type="checkbox"/>Bao xoay</label></div><div class="draw empty" id="draw"><canvas aria-label="Sơ đồ marker HPGL, giữ chuột để kéo" id="cv"></canvas><div class="drop">Kéo thả file HPGL / PLX / PLT vào đây</div></div><div class="pad stack"><p class="chip" hidden="" id="fileNote"></p><section class="chip stack" hidden="" id="traceBox"><div class="flex"><strong class="grow" id="traceTitle"></strong><button id="traceClose">Bỏ tô cạnh</button></div><p aria-live="polite" id="traceFormula"></p><div class="flex" id="traceFiles"></div></section><p aria-live="polite" class="sub" id="status" role="status">Cuộn để zoom · giữ chuột để kéo · bấm để chọn part</p><div hidden=""><select id="measureMode"><option value="line">Nối thẳng các điểm</option><option value="contour">Dọc đường bao part</option></select><label hidden="" id="routeWrap"><select id="route"><option value="short">Nhánh ngắn</option><option value="forward">Thuận đường bao</option><option value="backward">Ngược đường bao</option></select></label></div></div></section>
+</div>
+<section class="card resultArea"><div class="bar resultActions"><h2 class="sr-only">Kết quả BOM</h2><button id="copyRes" type="button">Copy kết quả</button><button class="primary" id="export" type="button">Xuất kết quả</button></div><div class="bar" hidden="" style="background:#f2f8f6"><strong id="activeGroup"></strong><select aria-label="Nguồn số đo" id="source"><option value="measure">Thước đo nhiều điểm</option><option value="edge">Cạnh đang tô nổi</option></select><select aria-label="Cột kết quả BOM" id="field"></select><button id="saveValue">Ghi vào bảng</button><span class="sub" id="valueHint"></span></div><div class="scroll"><table class="bom"><thead id="bomHead"></thead><tbody id="bomBody"></tbody></table></div><details class="resultDetails" hidden=""><summary>Kích thước part và kiểm tra TOP</summary><aside class="detailContent stack"><dl class="partSummary"><div><dt>Item</dt><dd id="item">—</dd></div><div><dt>Tên part</dt><dd id="part">—</dd></div><div><dt>Chu vi</dt><dd id="perim">—</dd></div><div><dt>Số cạnh</dt><dd id="count">—</dd></div><div><dt>Bao xoay</dt><dd id="box">—</dd></div></dl><details class="divider"><summary>Độ dài từng cạnh (in)</summary><div class="edgeList stack" id="edgeList"></div></details><section class="divider stack" hidden="" id="topPanel"><h3>TOP · Cộng chiều dài các part</h3><p class="sub">App tự cộng đường bao TOP nhận diện được; kiểm tra và bỏ/thêm part nếu cần. LENGTH 1: <b class="left">cạnh trái</b> · LENGTH 2: <b class="right">cạnh phải</b> theo hướng trên marker. Không cộng đường vòng qua góc lõm vuông. Đổi bên nếu part xoay ngược.</p><div class="flex"><button id="topAdd">Thêm part đang chọn</button><button id="topClear">Nhận diện lại file này</button></div><div class="stack" id="topList"></div><div class="chip" id="topTotal"></div></section></aside></details><details class="resultDetails" hidden=""><summary class="pad">Kết quả đo gốc</summary><div class="bar"><button id="rawPart">Lưu kích thước part</button><button id="rawMeasure">Lưu số đo nhiều điểm</button><button id="rawExport">Tải CSV số đo gốc</button></div><div class="scroll"><table><thead><tr><th>File / marker</th><th>Item</th><th>Part</th><th>Phép đo</th><th>Dài (in)</th><th>Rộng (in)</th><th>Chu vi (in)</th><th>Số cạnh</th><th></th></tr></thead><tbody id="rawRows"></tbody></table></div></details></section>
+</main>
+<script>
+
+'use strict';
+const $=x=>document.getElementById(x), U=1016, E=1e-7, TAU=2*Math.PI;
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]), fmt=x=>x==null?'—':inchText(x).replace('.',','), clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const ignores=new Set('LT PW WU PT VS FS FT LA PC NP CR TR UL AC MC PS NR EC AP OP OH OA OS OE OI OF OO OL SI SR DI DR LO SL AD SD SS SA CF TD CT'.split(' '));
+function parse(input){const t=input.replace(/^\uFEFF/,'').replace(/[\x1a\x1c]\s*$/,'');if(/[\x00\x1b\ufffd]/.test(t))throw Error('Cần file HPGL dạng văn bản.');const raw=[],labels=[],blocks=new Set();let page=1,pen=1,q=[0,0],down=false,abs=true,r=null,term='\x03',lm=0,ip=null,sc=null,count=0,cursor=false,dash=false;
+const transform=([x,y])=>sc?[x*sc[0]+sc[2],y*sc[1]+sc[3]]:[x,y];
+function add(p){const v=transform(p);if(++count>1e6||v.some(x=>!Number.isFinite(x)||Math.abs(x)>1e12))throw Error('Tọa độ vượt giới hạn.');if(!r.pts.length||dist(v,r.pts.at(-1))>E)r.pts.push(v)}
+function start(){r={page,pen,dash,pts:[]};raw.push(r)} function mv(p){if(down){if(!r){start();add(q)}add(p)}else r=null;q=p}function shape(ps){start();ps.forEach(add);r=null}
+function arc(c,p,s,circle=false){const a=Math.atan2(p[1]-c[1],p[0]-c[0]),R=dist(c,p),n=Math.max(1,Math.ceil(Math.abs(s)*360/Math.PI)),ps=[p];if(n>20000)throw Error('Góc cung vượt giới hạn.');for(let k=1;k<=n;k++){const b=a+s*k/n,v=k===n&&circle?p:[c[0]+R*Math.cos(b),c[1]+R*Math.sin(b)];if(circle)ps.push(v);else if(down||k===n)mv(v)}if(circle)shape(ps)}
+function bez(b,c,d){if(!down){mv(d);return}const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];function split(a,b,c,d,k){const [A,B,C,D]=[a,b,c,d].map(transform);if(k===16||dist(A,B)+dist(B,C)+dist(C,D)-dist(A,D)<.02){mv(d);return}const l=m(a,b),u=m(b,c),v=m(c,d),f=m(l,u),g=m(u,v),z=m(f,g);split(a,l,f,z,k+1);split(z,g,v,d,k+1)}split(q,b,c,d,0)}
+const re=/[A-Za-z]{2}|[^\s;,]/g;let z;while((z=re.exec(t))){const cmd=z[0].toUpperCase(),s=re.lastIndex;let e=s;if(cmd.length!==2){blocks.add('Có dữ liệu ngoài cú pháp HPGL.');continue}
+if(cmd==='DT'||cmd==='LB'){e=t.indexOf(cmd==='DT'?';':term,s);if(e<0){blocks.add(cmd+' thiếu ký tự kết thúc.');break}if(cmd==='DT')term=e>s?t[s]:'\x03';else{const text=t.slice(s,e).trim().replace(/\\_/g,'_');if(text&&lm===0)labels.push({page,pen,p:transform(q),text});cursor=true;}re.lastIndex=e+1;continue}
+if(['CO','BP','PE','MG'].includes(cmd)){let quote=false;while(e<t.length){if(t[e]==='"'&&cmd!=='PE')quote=!quote;else if(t[e]===';'&&!quote)break;e++}if(cmd==='PE')blocks.add('PE: nét mã hóa chưa hỗ trợ.');re.lastIndex=e+1;continue}
+while(e<t.length&&!/[A-Za-z;]/.test(t[e]))e++;re.lastIndex=e;const args=t.slice(s,e).trim(),v=(args.match(/[+-]?(?:\d+(?:\.\d*)?|\.\d+)/g)||[]).map(Number),xy=(a,b,rel)=>rel?[a+q[0],b+q[1]]:[a,b];const check=(n)=>{if(!n)blocks.add(cmd+': tham số không hợp lệ.');return n};if(!/^[\d.,+\-\s]*$/.test(args)||v.some(n=>!Number.isFinite(n))){check(false);continue}function checkCursor(absolute,ink){if(cursor&&(!absolute||ink))blocks.add('Có nét phụ thuộc vị trí bút sau LB.');cursor=false;}
+switch(cmd){case 'LT':dash=v.length>0&&v[0]!==0;r=null;break;case 'IN':dash=false;r=null;q=[0,0];pen=1;down=false;abs=true;term='\x03';lm=0;ip=null;sc=null;cursor=false;break;case 'DF':dash=false;q=transform(q);r=null;sc=null;term='\x03';lm=0;break;case 'PG':r=null;page++;break;case 'SP':r=null;pen=v[0]??0;break;case 'LM':lm=v[0]??0;break;
+case 'PA':case 'PR':case 'PU':case 'PD':if(cmd==='PA')abs=true;if(cmd==='PR')abs=false;if(cmd==='PU'){down=false;r=null}if(cmd==='PD')down=true;if(check(v.length%2===0)&&v.length){checkCursor(abs,down);for(let i=0;i<v.length;i+=2)mv(xy(v[i],v[i+1],!abs));}break;
+case 'AA':case 'AR':if(check(v.length>=3)){checkCursor(false,down);arc(xy(v[0],v[1],cmd==='AR'),q,v[2]*Math.PI/180)}break;
+case 'CI':if(check(!!v[0])){checkCursor(false,true);arc(q,[q[0]+Math.abs(v[0]),q[1]],TAU,true)}break;
+case 'EA':case 'ER':case 'RA':case 'RR':if(check(v.length===2)){checkCursor(false,true);const p=xy(v[0],v[1],cmd.endsWith('R'));shape([q,[p[0],q[1]],p,[q[0],p[1]],q])}break;
+case 'BZ':case 'BR':if(check(v.length>0&&v.length%6===0)){checkCursor(false,down);for(let i=0;i<v.length;i+=6){const b=cmd==='BR';bez(xy(v[i],v[i+1],b),xy(v[i+2],v[i+3],b),xy(v[i+4],v[i+5],b))}}break;
+case 'IP':if(sc)blocks.add('IP sau SC chưa hỗ trợ.');if(check(!v.length||v.length===4))ip=v.length?v:null;break;
+case 'SC':{const p=transform(q);r=null;if(!v.length){sc=null;q=p;break}const k=v[4]??0;if(!check(ip&&v.length>=4&&[0,1,2].includes(k)))break;let x=ip[0],y=ip[1],sx=k===2?v[1]:(ip[2]-x)/(v[1]-v[0]),sy=k===2?v[3]:(ip[3]-y)/(v[3]-v[2]);if(k===1){const f=Math.min(Math.abs(sx),Math.abs(sy));sx=Math.sign(sx)*f;sy=Math.sign(sy)*f;x+=(ip[2]-x-sx*(v[1]-v[0]))*(v[5]??50)/100;y+=(ip[3]-y-sy*(v[3]-v[2]))*(v[6]??50)/100}const a=[sx,sy,x-sx*v[0],y-sy*v[2]];if(check(sx&&sy&&a.every(Number.isFinite))){sc=a;q=[(p[0]-a[2])/sx,(p[1]-a[3])/sy]}break}
+case 'IW':break;case 'RO':if(v[0])blocks.add('RO: xoay hệ tọa độ chưa hỗ trợ.');break;default:if(!ignores.has(cmd))blocks.add(cmd+': chưa hỗ trợ.');}}
+const paths=raw.filter(p=>p.pts.length>1);if(!paths.length)throw Error('Không tìm thấy nét vẽ tương thích.');return {raw:paths,labels,blocks:[...blocks]};}
+function bounds(ps){return ps.reduce((b,[x,y])=>[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)],[Infinity,Infinity,-Infinity,-Infinity]);}
+function build(r,pts,ids){let a=0;const cum=[0],o=pts[0];for(let i=1;i<pts.length;i++){cum.push(cum.at(-1)+dist(pts[i-1],pts[i]));const [x,y]=pts[i-1],[X,Y]=pts[i];a+=(x-o[0])*(Y-o[1])-(y-o[1])*(X-o[0]);}const closed=dist(pts[0],pts.at(-1))<=E;return {page:r.page,pen:r.pen,pts,cum,closed,area:closed?Math.abs(a)/2:0,bound:bounds(pts),id:'N'+ids.join('+'),codes:[],frame:false};}
+function join(raw){const ends=new Map(),xs=raw.map((r,i)=>({...r,i,links:[null,null]}));for(const r of xs){if(r.inkSymbol||dist(r.pts[0],r.pts.at(-1))<=E)continue;for(let e=0;e<2;e++){const p=e?r.pts.at(-1):r.pts[0],k=[r.page,r.pen,!!r.dash,...p.map(x=>x.toFixed(7))].join('/');if(!ends.has(k))ends.set(k,[]);ends.get(k).push({r,e});}}for(const a of ends.values())if(a.length===2&&a[0].r!==a[1].r){a[0].r.links[a[0].e]=a[1];a[1].r.links[a[1].e]=a[0];}const seen=new Set(),out=[];for(const root of [...xs.filter(r=>r.links.some(x=>!x)),...xs]){if(seen.has(root.i))continue;let r=root,e=root.links[0]&&!root.links[1]?1:0;const pts=[],ids=[];while(r&&!seen.has(r.i)){seen.add(r.i);ids.push(r.i+1);const a=e?[...r.pts].reverse():r.pts;for(let i=pts.length?1:0;i<a.length;i++)pts.push(a[i]);const n=r.links[1-e];r=n?.r;e=n?.e;}out.push(build(root,pts,ids));}return out;}
+function inside([x,y],r){const [a,b,c,d]=r.bound;if(x<a||x>c||y<b||y>d)return false;let v=false;for(let i=1;i<r.pts.length;i++){const [a,b]=r.pts[i-1],[c,d]=r.pts[i];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)v=!v;}return v;}
+function contains(a,b){return b[0]>=a[0]-E&&b[1]>=a[1]-E&&b[2]<=a[2]+E&&b[3]<=a[3]+E;}
+function identify(doc){const grouped=new Map();for(const r of doc.paths){if(!grouped.has(r.page))grouped.set(r.page,[]);grouped.get(r.page).push(r);}
+for(const rs of grouped.values()){const areaBox=([a,b,c,d])=>(c-a)*(d-b);for(const r of rs){const [a,b,c,d]=r.bound,ab=areaBox(r.bound);if(!r.closed||!ab||r.area/ab<.9999||!r.pts.every(([x,y])=>Math.min(Math.abs(x-a),Math.abs(x-c),Math.abs(y-b),Math.abs(y-d))<E))continue;const contained=rs.filter(k=>k!==r&&k.closed&&k.area<r.area*.9999&&contains(r.bound,k.bound));if(contained.length>=3&&contained.some(k=>k.area>=r.area*.03)||contained.some(k=>k.area>=r.area*(contained.length>=2?.25:.48))&&rs.every(k=>contains(r.bound,k.bound)))r.frame=true;}}
+for(const l of doc.labels){l.code=/^(?=.{2,32}$)(?=.*\d)(?=.*[a-z])[a-z0-9][a-z0-9_ .-]+$/i.test(l.text);if(!l.code)continue;const hits=(grouped.get(l.page)||[]).filter(r=>r.closed&&!r.frame&&inside(l.p,r)).sort((a,b)=>a.area-b.area);if(hits.length&&(!hits[1]||hits[1].area>hits[0].area*1.08)){l.r=hits[0];l.r.codes.push(l.text);}}doc.pages=grouped;}
+function nearest(p,rs){let k=null;for(const r of rs)for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],dx=b[0]-a[0],dy=b[1]-a[1],n=dx*dx+dy*dy;if(!n)continue;const t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/n,0,1),at=[a[0]+dx*t,a[1]+dy*t],d=dist(at,p);if(!k||d<k.d)k={r,at,d,s:r.cum[i-1]+t*(r.cum[i]-r.cum[i-1])};}return k;}
+function pos(r,x){const L=r.cum.at(-1);if(r.closed&&L&&(x<0||x>L))x=((x%L)+L)%L;x=clamp(x,0,L);let a=0,b=r.cum.length-1;while(b-a>1){const m=(a+b)>>1;if(r.cum[m]<x)a=m;else b=m;}const t=(x-r.cum[a])/(r.cum[b]-r.cum[a]||1),p=r.pts[a],q=r.pts[b];return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];}
+function trace(r,a,b){if(b<a)return trace(r,b,a).reverse();const L=r.cum.at(-1),p=[pos(r,a)];for(let n=Math.floor(a/L);n<=Math.floor(b/L);n++){let lo=0,hi=r.cum.length;while(lo<hi){const m=(lo+hi)>>1;if(r.cum[m]+n*L<=a)lo=m+1;else hi=m;}for(let i=lo;i<r.cum.length&&r.cum[i]+n*L<b;i++)p.push(r.pts[i]);}p.push(pos(r,b));return p;}
+function edges(r){if(r.edges)return r.edges;const L=r.cum.at(-1),c=[],n=r.pts.length-1;for(let i=r.closed?0:1;i<n;i++){const a=r.pts[(i+n-1)%n],b=r.pts[i],d=r.pts[i+1],x=b[0]-a[0],y=b[1]-a[1],u=d[0]-b[0],v=d[1]-b[1];if(Math.atan2(Math.abs(x*v-y*u),x*u+y*v)>=Math.PI/5)c.push(r.cum[i]);}if(!r.closed)c.unshift(0),c.push(L);if(r.closed&&!c.length)c.push(0);if(r.closed)c.push(L+c[0]);return r.edges=c.slice(1).map((b,i)=>({a:c[i],b,len:b-c[i],id:i+1})).filter(e=>e.len>E);}
+function box(r){if(r.box)return r.box;const ps=[...r.pts].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);function half(xs){const h=[];for(const p of xs){while(h.length>1&&cross(h.at(-2),h.at(-1),p)<=0)h.pop();h.push(p);}h.pop();return h;}const h=half(ps).concat(half(ps.reverse()));if(h.length<3)return r.box={l:h.length===2?dist(...h):0,w:0,p:h};let best=Infinity,out=null,idx=[0,0,0,0];for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length],d=dist(a,b),x=(b[0]-a[0])/d,y=(b[1]-a[1])/d,fs=[p=>p[0]*x+p[1]*y,p=>-p[0]*x-p[1]*y,p=>-p[0]*y+p[1]*x,p=>p[0]*y-p[1]*x];const [hi,lo,top,bot]=fs.map((f,k)=>{if(i===0){for(let j=1;j<h.length;j++)if(f(h[j])>f(h[idx[k]]))idx[k]=j;}else for(let j=0;j<h.length;j++){const n=(idx[k]+1)%h.length;if(f(h[n])+E<f(h[idx[k]]))break;idx[k]=n;}return f(h[idx[k]]);});const L=hi+lo,W=top+bot;if(L*W<best){best=L*W;const p=(u,v)=>[u*x-v*y,u*y+v*x];out={l:Math.max(L,W),w:Math.min(L,W),p:[p(-lo,-bot),p(hi,-bot),p(hi,top),p(-lo,top),p(-lo,-bot)]};}}return r.box=out;}
+// Slice a simple closed contour into horizontal bands. Each side takes the extreme
+// boundary segment in each band, without accumulating horizontal notch detours.
+
+// Bridge short inward notches only when the same main edge continues on both sides.
+function bridgeTopNotches(r){
+ const a=r.pts.slice(0,-1), n=a.length;if(n<7)return r.pts;
+ const [x,y,X,Y]=r.bound,H=Y-y,W=X-x, sign=Math.sign(a.reduce((s,p,i)=>{const q=a[(i+1)%n];return s+(p[0]-x)*(q[1]-y)-(p[1]-y)*(q[0]-x);},0));
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0],norm=a=>Math.hypot(...a),at=i=>a[(i+n)%n];
+ const aligned=(v,u)=>dot(v,u)>=norm(v)*.84;
+ const skip=new Set(),ends=new Set();
+ for(let i=0;i<n;i++){
+  if(skip.has(i)||ends.has(i))continue;
+  const A=at(i), prev=sub(A,at(i-1));
+  for(let k=3;k<=Math.min(14,n-3);k++){
+   const z=(i+k)%n, B=at(i+k), v=sub(B,A), w=norm(v), after=sub(at(i+k+1),B);
+   if(ends.has(z)||skip.has(z)||w<2||w>Math.min(U*1.5,H*.09)||Math.abs(v[1])<w*.45)continue;
+   const u=v.map(x=>x/w);
+   if(!aligned(prev,u)||!aligned(after,u))continue;
+   const into=sub(at(i+1),A), away=sub(B,at(i+k-1));
+   if(Math.abs(dot(into,u))>norm(into)*.69||Math.abs(dot(away,u))>norm(away)*.69)continue;
+   let depth=0,ok=true, walked=0;
+   for(let t=1;t<k;t++){
+    const id=(i+t)%n,d=sub(at(i+t),A), h=sign*cross(u,d), along=dot(u,d);
+    if(skip.has(id)||ends.has(id)||h<-1||along< -Math.max(2,w*.45)||along>w+Math.max(2,w*.45)){ok=false;break;}
+    depth=Math.max(depth,h);walked+=dist(at(i+t-1),at(i+t));
+   }
+   walked+=norm(away);
+   if(!ok||depth<Math.max(4,w*.12)||depth>Math.min(U*3,W*.12)||walked<w+depth)continue;
+   for(let t=1;t<k;t++)skip.add((i+t)%n);ends.add(i);ends.add(z);break;
+  }
+ }
+ if(!skip.size)return r.pts;const clean=a.filter((_,i)=>!skip.has(i));return [...clean,clean[0]];
+}
+
+function topSides(r){if(!r.closed||r.frame||r.symbol||r.area<=E)return null;if(r.top)return r.top;const ps=bridgeTopNotches(r), events=new Map(),give=y=>{if(!events.has(y))events.set(y,{start:[],end:[]});return events.get(y);};for(let i=1;i<ps.length;i++){const [a,b]=ps[i-1][1]<ps[i][1]?[ps[i-1],ps[i]]:[ps[i],ps[i-1]];if(b[1]-a[1]<=E)continue;const e={a,b,k:(b[0]-a[0])/(b[1]-a[1])};give(a[1]).start.push(e);give(b[1]).end.push(e);}const ys=[...events.keys()].sort((a,b)=>a-b),active=new Set(),L={len:0,parts:[]},R={len:0,parts:[]};let complex=false;
+for(let i=0;i<ys.length-1;i++){const y=ys[i],Y=ys[i+1],ev=events.get(y),dy=Y-y;ev.end.forEach(e=>active.delete(e));ev.start.forEach(e=>active.add(e));if(dy<=E)continue;if(active.size<2||active.size%2)return null;if(active.size>2)complex=true;let left=null,right=null,lo=Infinity,hi=-Infinity;const mid=(y+Y)/2;for(const e of active){const x=e.a[0]+(mid-e.a[1])*e.k;if(x<lo){lo=x;left=e;}if(x>hi){hi=x;right=e;}}for(const [dest,e] of [[L,left],[R,right]]){if(!e)return null;const a=[e.a[0]+(y-e.a[1])*e.k,y], b=[e.a[0]+(Y-e.a[1])*e.k,Y];dest.len+=dist(a,b);dest.parts.push([a,b]);}}
+for(const [d,left] of [[L,true],[R,false]]){
+ const merged=[];for(const [a,b] of d.parts){const prev=merged.at(-1),dx=b[0]-a[0],dy=b[1]-a[1];if(prev&&dist(prev[1],a)<=E&&Math.abs((prev[1][0]-prev[0][0])*dy-(prev[1][1]-prev[0][1])*dx)<=E*Math.max(1,dy,prev[1][1]-prev[0][1]))prev[1]=b;else merged.push([a,b]);}
+
+ const [x0,y0,x1,y1]=r.bound,H=y1-y0,W=x1-x0;
+ // Keep the main side and discard every span past a terminal corner shoulder.
+ function trim(a){if(a.length<2)return a;let cut=0;const base=a[0][0][1], inward=left?1:-1;
+  const limit=Math.max(H*.20,E), minShift=Math.max(W*.0015,1), maxShift=W*.28;
+  for(let i=0;i<a.length-1;i++){
+   const [p,q]=a[i], [n,m]=a[i+1], rise=Math.abs(n[1]-base);
+   if(rise>limit)break;
+   const jump=inward*(q[0]-n[0]);
+   if(jump<minShift||jump>maxShift||Math.abs(q[1]-n[1])>E)continue;
+   // Horizontal return/offset must lead into the main side, not just a short corner spur.
+   const ahead=Math.min(Math.abs(a.at(-1)[1][1]-n[1]),Math.max(H*.035,Math.abs(m[1]-n[1])));
+   if(ahead<H*.025)continue;
+   const y=n[1]+Math.sign(m[1]-n[1])*Math.min(ahead,H*.06);
+   const tail=a.slice(i+1).find(([c,d])=>y>=Math.min(c[1],d[1])-E&&y<=Math.max(c[1],d[1])+E);
+   if(!tail)continue;
+   const [c,d]=tail,x=c[0]+(d[0]-c[0])*(y-c[1])/(d[1]-c[1]);
+   if(inward*(q[0]-x)<jump*.45)continue;
+   cut=i+1;
+  }
+  return a.slice(cut);
+ }
+ let clean=trim(merged);clean=trim(clean.slice().reverse().map(([a,b])=>[b,a])).reverse().map(([a,b])=>[b,a]);d.parts=clean;d.len=clean.reduce((s,[a,b])=>s+dist(a,b),0);
+}
+return r.top=L.len>E&&R.len>E?{L,R,complex}:null;}
+
+
+const groups=[['TOP',['LENGTH 1','LENGTH 2','WIDTH 1','WIDTH 2','PERIMETER','CORNER']],['BORDER',['BR1 LENGTH','BR2 LENGTH','BR1EMBR LENGTH','DOUP + CORNER','DOUP BR2 WITH BR1+BREMBR','LENGTH DIỄU']],['BOTTOM',['LENGTH 1','LENGTH 2','WIDTH 1','WIDTH 2','PERIMETER','LENGTH ZP CHAIN']],['EURO BTM',['TOTAL LENGTH PHÍA TRONG','TOTAL LENGTH PHÍA NGOÀI','SEW EURO BOTTOM']],['RUFFLE/ EURO BORDER',['LENGTH','WIDTH']]];
+const types={none:['Chưa phân loại',-1],top:['TOP',0],br1:['BORDER · BR1',1,9],br2:['BORDER · BR2',1,10],emb:['BORDER · BR1EMBR',1,11],border:['BORDER',1],bottom:['BOTTOM',2],euro:['EURO BTM',3],ruffle:['RUFFLE / EURO BORDER',4]};
+function classifyName(n){const t=n.slice(n.indexOf('_')+1).toUpperCase().replace(/[^A-Z0-9]+/g,' ');for(const [p,k] of [[/\b(?:RUFFLE|EURO *BORDER|BORDER *EURO)\b/,'ruffle'],[/\b(?:(?:BTM|BOTTOM) *(?:ER|EURO)|EURO *(?:BTM|BOTTOM))\b/,'euro'],[/\b(?:BR|BORDER) *1 *EMB[A-Z]*/,'emb'],[/\b(?:BR|BORDER) *2\b/,'br2'],[/\b(?:BR|BORDER) *1\b/,'br1'],[/\bTOP\b/,'top'],[/\b(?:BTM|BOTTOM)\b/,'bottom'],[/\bBORDER\b/,'border']])if(p.test(t))return k;return 'none';}
+const cols=groups.flatMap(([t,ls],g)=>ls.map(l=>({t,l,g}))), formulas={7:[3,4,5,6],19:[15,16,17,18]};
+const docs=[],items=new Map(),records=[],node=(t,s,c)=>{const a=document.createElement(t);if(s!=null)a.textContent=s;if(c)a.className=c;return a;},btn=(s,f,c)=>{const b=node('button',s,c);b.type='button';b.onclick=f;return b;},opts=(x,a)=>x.replaceChildren(...a.map(([k,t])=>new Option(t,k)));
+function displayed(s){const a=s.val.slice(),t=topTotals(s);if(t.count){a[3]=t.l;a[4]=t.r;}for(const [i,w] of Object.entries(topWidths(s)))a[i]=w.len;for(const i of [3,4,5,6]){const z=joinedSources(s,i);if(z)a[i]=z.reduce((n,p)=>n+p.len,0);}for(const i of [9,10,11]){const z=borderFor(s,i);if(z)a[i]=z.len;}for(const i of [15,16,17,18,20]){const z=bottomSource(s,i);if(z)a[i]=z.reduce((n,p)=>n+p.len,0);}for(const [i,x] of Object.entries(formulas))a[i]=x.every(k=>typeof a[k]==='number')?x.reduce((v,k)=>v+a[k],0):null;return a;}
+const cv=$('cv'),ctx=cv.getContext('2d');let doc=null,sel=null,edge=null,mode='',points=[],legs=[],v={s:1,x:0,y:0},pan=null,raf=0,hit=[],busy=false,lastEdges='',lastTop='',kfield='',visual=null;
+const msg=s=>$('status').textContent=s, item=()=>doc?.entry, ok=(d=doc)=>!!d?.ok&&!d.blocks.length, page=()=>+$('page').value, showPaths=()=>doc?.pages.get(page())?.filter(r=>!$('pen').value||r.pen===+$('pen').value)||[], pname=r=>[...new Set(r.codes)].join(' / ')||r.id;
+function framePath(r){return r.frame;}
+function move(p){return [v.x+v.s*p[0],v.y-v.s*p[1]];}function world(x,y){return [(x-v.x)/v.s,(v.y-y)/v.s];}
+function pathDraw(ps,ink,w,dash=[]){if(ps.length<2)return;ctx.beginPath();ctx.strokeStyle=ink;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.moveTo(...move(ps[0]));for(let i=1;i<ps.length;i++)ctx.lineTo(...move(ps[i]));ctx.stroke();ctx.setLineDash([]);}
+function fit(){const rs=mergePreview?[mergePreview]:showPaths();if(!rs.length)return paint();let [l,b,r,t]=rs[0].bound;for(const x of rs){const z=x.bound;l=Math.min(l,z[0]);b=Math.min(b,z[1]);r=Math.max(r,z[2]);t=Math.max(t,z[3]);}const W=cv.clientWidth,H=cv.clientHeight,s=Math.min(Math.max(30,W-65)/Math.max(1,r-l),Math.max(30,H-68)/Math.max(1,t-b));v={s,x:W/2-(l+r)*s/2,y:H/2+(b+t)*s/2};paint();}
+
+let mergeFirst=null,mergePreview=null,numHits=[];
+function mergeEdge(r,e,u){
+ const a=pos(r,e.a),b=pos(r,e.b),dx=b[0]-a[0],dy=b[1]-a[1],len=dist(a,b);if(len<u*.15)return null;
+ const side=p=>((p[1]-a[1])*dx-(p[0]-a[0])*dy)/len;
+ const tolerance=Math.min(u*.025,Math.max(1,len*.003));if(trace(r,e.a,e.b).some(p=>Math.abs(side(p))>tolerance))return null;
+ let lo=0,hi=0;for(const p of r.pts){const h=side(p);lo=Math.min(lo,h);hi=Math.max(hi,h);}
+ if(lo< -tolerance&&hi>tolerance||Math.max(hi,-lo)<tolerance)return null;
+ return {r,e,a,b,len,sign:hi> -lo?1:-1};
+}
+function edgeForMerge(p,paths,u,exclude){
+ let best=null;
+ for(const r of paths){if(!r.closed||r===exclude||r.symbol||r.frame||r.area<u*u*.15)continue;
+  const near=nearest(p,[r]);if(!near||near.d*v.s>14)continue;
+  for(const e of edges(r)){const L=r.cum.at(-1);if(![near.s,near.s+L].some(s=>s>=e.a-E&&s<=e.b+E))continue;
+   const candidate=mergeEdge(r,e,u);if(candidate&&(!best||near.d<best.d-E||Math.abs(near.d-best.d)<E&&Number(!!r.codes.length)>Number(!!best.r.codes.length)))best={...candidate,d:near.d};
+  }
+ }
+ return best;
+}
+function dashedSeams(r,u){
+ if(!r.dashedEdges?.some(Boolean)||r.symbol||r.frame)return [];
+ const result=[];
+ for(const e of edges(r)){
+  const m=mergeEdge(r,e,u);if(!m||m.len<Math.max(u*.5,(r.bound[2]-r.bound[0])*.55)||Math.abs(m.a[1]-m.b[1])>m.len*.02)continue;
+  const [x,X]=[m.a[0],m.b[0]].sort((a,b)=>a-b), mid=(m.a[1]+m.b[1])/2;let covered=0;
+  for(let k=1;k<r.pts.length;k++)if(r.dashedEdges[k-1]){
+   const [a,b]=[r.pts[k-1],r.pts[k]];if(Math.max(Math.abs(a[1]-mid),Math.abs(b[1]-mid))>u*.015)continue;
+   covered+=Math.max(0,Math.min(X,Math.max(a[0],b[0]))-Math.max(x,Math.min(a[0],b[0])));
+  }
+  if(covered>=.95*m.len)result.push({...m,upper:(mid>(r.bound[1]+r.bound[3])/2)});
+ }return result;
+}
+
+// Reconstruct a split seam interrupted by a small notch. This span is used
+// for registration only; neither the notch nor its span becomes a width edge.
+function notchedSeams(r,u){
+ const [x,y,X,Y]=r.bound,w=X-x,N=r.pts.length-1,L=r.cum.at(-1),eps=.08;
+ if(w<=u*.5||!r.dashedEdges?.some(Boolean)||r.symbol||r.frame)return [];
+ const result=[];
+ for(const upper of [false,true]){
+  const level=upper?Y:y, hits=[];
+  for(let i=0;i<N;i++){
+   const [a,b]=[r.pts[i],r.pts[i+1]];
+   if(r.dashedEdges[i]&&r.referenceEdges?.[i]&&Math.abs(a[1]-level)<=eps&&Math.abs(b[1]-level)<=eps&&Math.abs(b[0]-a[0])>eps)hits.push([Math.min(a[0],b[0]),Math.max(a[0],b[0])]);
+  }
+  if(hits.length<2)continue;
+  hits.sort((a,b)=>a[0]-b[0]);const lo=hits[0][0];let hi=lo,total=0,gap=0;
+  for(const [a,b] of hits){gap=Math.max(gap,a-hi);total+=Math.max(0,b-Math.max(a,hi));hi=Math.max(hi,b);}
+  const span=hi-lo;if(span<w*.97||total<span*.90||gap>Math.min(u*1.5,span*.04))continue;
+  const at=(x)=>r.pts.slice(0,N).findIndex(p=>Math.abs(p[0]-x)<=eps&&Math.abs(p[1]-level)<=eps);
+  const A=at(lo),B=at(hi);if(A<0||B<0||A===B)continue;
+  for(const [a,b] of [[A,B],[B,A]]){
+   const count=(b-a+N)%N, maxDepth=Math.min(u*1.5,(Y-y)*.12);let ok=true;
+   for(let k=0;k<=count;k++){const p=r.pts[(a+k)%N];if(Math.abs(p[1]-level)>maxDepth||p[0]<lo-eps||p[0]>hi+eps){ok=false;break;}}
+   if(!ok)continue;
+   const start=r.pts[a],end=r.pts[b];result.push({r,a:start,b:end,len:dist(start,end),sign:(upper?-1:1)*Math.sign(end[0]-start[0]),upper,e:{a:r.cum[a],b:r.cum[b]+(b<a?L:0)}});break;
+  }
+ }
+ return result;
+}
+function pairedSeams(rs,u){
+ const seams=rs.flatMap(r=>{const patched=notchedSeams(r,u);return [...patched,...dashedSeams(r,u).filter(s=>!patched.some(p=>p.upper===s.upper))];}), out=[];
+ for(const a of seams.filter(s=>s.upper))for(const b of seams.filter(s=>!s.upper)){
+  if(a.r===b.r||a.r.pen!==b.r.pen||a.r.page!==b.r.page||Math.abs(a.len-b.len)>u*.002)continue;
+  out.push([a,b]);
+ }
+ return out;
+}
+
+
+// Lectra splits a long marker into strips; the dashed cut line on top of the
+// left strip and the one at the bottom of the right strip are the same line.
+function stripJoin(d,p){
+ const u=d.unit, ls=d.raw.filter(r=>r.page===p&&r.dash&&r.pts.length>=2).map(r=>{const b=bounds(r.pts);return {b,len:b[2]-b[0],y:(b[1]+b[3])/2,h:b[3]-b[1]};}).filter(l=>l.h<=u*.05&&l.len>=u*10).sort((a,b)=>b.len-a.len);
+ for(let i=0;i<ls.length;i++)for(let k=i+1;k<ls.length;k++){
+  const a=ls[i],c=ls[k];
+  if(Math.abs(a.len-c.len)>u*.1||Math.min(a.b[2],c.b[2])-Math.max(a.b[0],c.b[0])>u*.5||Math.abs(a.y-c.y)<u)continue;
+  const [L,Rt]=a.b[0]<c.b[0]?[a,c]:[c,a];
+  const dx=L.b[0]-Rt.b[0], dy=L.y-Rt.y, cut=Rt.b[0]-u*.05;
+  const map=q=>[q[0]+dx,q[1]+dy], mp=q=>q[0]>=cut?map(q):q, inB=r=>r.bound[0]>=cut;
+  const rs=d.pages.get(p)||[];
+  const bound=bounds(rs.flatMap(r=>{const c=[[r.bound[0],r.bound[1]],[r.bound[2],r.bound[3]]];return inB(r)?c.map(map):c;}));
+  return {dx,dy,cut,map,mp,inB,bound,lines:[L,Rt]};
+ }
+ return null;
+}
+function autoJoin(d,p){
+ if(d.blocks.length)return null;
+ if(d.kind==='bottom'){const k=bottomPick(d);if(!k?.seams||k.rs[0].page!==p)return null;const m=mergePieces(k.seams[0],k.seams[1],d.unit);return m?.clean&&m.cut?m:null;}
+ const rs=(d.pages.get(p)||[]).filter(r=>r.region&&(r.anchor||d.entry.top.has(r)));
+ const matches=pairedSeams(rs,d.unit).map(([a,b])=>mergePieces(a,b,d.unit)).filter(m=>m?.clean&&m.cut);
+ return matches.length===1?matches[0]:null;
+}
+function mergePieces(A,B,u){
+ if(!A||!B||A.r===B.r)return null;
+ const rev=A.sign===B.sign, p=rev?B.b:B.a,q=rev?B.a:B.b;
+ const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2], m=mid(A.a,A.b),n=mid(p,q);
+ const angle=Math.atan2(A.b[1]-A.a[1],A.b[0]-A.a[0])-Math.atan2(q[1]-p[1],q[0]-p[0]), c=Math.cos(angle),s=Math.sin(angle);
+ const shift=([x,y])=>[m[0]+c*(x-n[0])-s*(y-n[1]),m[1]+s*(x-n[0])+c*(y-n[1])];
+ const both=[A.r.pts,B.r.pts.map(shift)], delta=Math.abs(A.len-B.len);
+ const clean=delta<=u*.002;
+ const rest=K=>trace(K.r,K.e.b,K.e.a+K.r.cum.at(-1));
+ const outlines=clean?[rest(A),rest(B).map(shift)]:both;
+ let cut=null;
+ if(clean){const [a,raw]=outlines, b=dist(a.at(-1),raw[0])<=dist(a.at(-1),raw.at(-1))?raw:[...raw].reverse();
+  const pts=[...a,...b.slice(1,-1),a[0]];cut=build(A.r,pts,['JOIN']);cut.codes=[...new Set([...A.r.codes,...B.r.codes])];
+ }
+ return {outlines,bound:bounds(both.flat()),seam:[A.a,A.b],seam2:[shift(B.a),shift(B.b)],delta,clean,A,B,shift,cut};
+}
+function stopMerge(){const was=!!mergePreview;mergeFirst=mergePreview=null;if(mode==='merge')mode='';if(was){clearTrace();bomRows();fit();}}
+function pickMerge(p,rs){const next=edgeForMerge(p,rs,doc.unit,mergeFirst?.r);if(!next)return msg('Bấm sát một cạnh ngoài thẳng của part khác để ghép.');
+ if(!mergeFirst){mergeFirst=next;paint();return msg('Đã chọn cạnh thứ nhất. Bấm cạnh ghép trên part thứ hai trong marker này.');}
+ mergePreview=mergePieces(mergeFirst,next,doc.unit);if(!mergePreview)return;
+ mode='';fit();refresh();const delta=mergePreview.delta;
+ msg(mergePreview.clean?'Đã ghép 2 part. BOM và file nguồn giữ nguyên.':`Đã căn giữa hai cạnh. Chênh ${fmt(delta/doc.unit)} in; giữ nét ghép để đối chiếu. Không co giãn hoặc thay đổi BOM.`);
+}
+
+
+const sideColors={3:'#008477',4:'#7751b0',5:'#c0601a',6:'#2a6fb8',15:'#008477',16:'#7751b0',17:'#c0601a',18:'#2a6fb8',20:'#b3326b'};
+function drawStrip(){
+ const m=mergePreview,st=m.strip,occ=[],rs=showPaths();
+ for(const r of rs){const pts=st.inB(r)?r.pts.map(st.map):r.pts;if(framePath(r))pathDraw(pts,'#b2c2ca',.85,[6,5]);else if(!r.region)pathDraw(pts,'#6c89a4',.95);}
+ const s=m.doc.entry,kind=m.doc.kind,list=visual?[visual.i]:kind==='top'?[3,4,5,6]:kind==='bottom'?[15,16,17,18]:[];
+ const short={3:'L1',4:'L2',5:'W1',6:'W2',15:'L1',16:'L2',17:'W1',18:'W2',19:'P',20:'ZP'};
+ for(const i of list){
+  const parts=visual?visual.parts:(m.automatic?sourcesFor(s,i):[]);if(!parts.length)continue;
+  const color=sideColors[i]||'#008477';let first=null;
+  for(const p of parts){for(const q of p.paths)pathDraw(q,color,3);const k=p.paths[Math.floor(p.paths.length/2)];if(!k?.length)continue;const c=k.length===2?[(k[0][0]+k[1][0])/2,(k[0][1]+k[1][1])/2]:k[Math.floor(k.length/2)];const [x,y]=move(c);first??=[x,y];label(fmt(p.len)+' in',[x+14,y-12],color,'#fff',occ);}
+  if(parts.length>1&&first){const tot=parts.reduce((n,p)=>n+p.len,0);label((short[i]||'')+' = '+parts.map(p=>fmt(p.len)).join(' + ')+' = '+fmt(tot)+' in',[first[0]+14,first[1]+12],color,'#fff',occ,true);}
+ }
+ if(sel&&!visual){const tf=st.inB(sel)?st.map:q=>q,u=m.doc.unit;pathDraw(sel.pts.map(tf),'#008477',2.1);
+  for(const e of [...edges(sel)].sort((a,b)=>b.len-a.len)){if(e.len/u<1&&e.len*v.s<22)continue;const [x,y]=move(tf(pos(sel,(e.a+e.b)/2)));for(const [dx,dy] of [[0,12],[0,-12],[26,0],[-26,0]])if(label(fmt(e.len/u)+' in',[x+dx,y+dy],'#176369','#fafffd',occ))break;}}
+ for(const l of m.doc.labels){if(l.page!==m.page||!l.code)continue;label(l.text,move(st.mp(l.p)),'#00695c','#e4f5ee',occ);}
+}
+
+function stripClick(x,y){
+ const st=mergePreview.strip,p=world(x,y),pi=[p[0]-st.dx,p[1]-st.dy],parts=showPaths().filter(r=>!r.frame&&!r.symbol);
+ const A=parts.filter(r=>!st.inB(r)),B=parts.filter(r=>st.inB(r));
+ const ka=nearest(p,A),kb=nearest(pi,B),k=!kb||ka&&ka.d<=kb.d?ka:kb,q=k===kb?pi:p;
+ const pool=k===kb?B:A,inner=pool.filter(r=>r.closed&&inside(q,r)).sort((a,b)=>Number(!!b.codes.length)-Number(!!a.codes.length)||a.area-b.area)[0];
+ const r=k&&k.d*v.s<=8?k.r:inner||(k&&k.d*v.s<=14?k.r:null);
+ if(visual)clearTrace();sel=r;edge=null;refresh();if(!r)msg('Bấm vào part hoặc sát cạnh part để xem kích thước.');
+}
+function paint(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();});}
+function label(s,[x,y],ink,bg,occupied,force=false){const W=cv.clientWidth,H=cv.clientHeight;ctx.font='12px system-ui';const w=ctx.measureText(s).width+10;if(x<0||x>W||y<0||y>H||w>W-4)return null;x=clamp(x,w/2+2,W-w/2-2);y=clamp(y,10,H-10);const a=[x-w/2,y-9,x+w/2,y+9];if(!force&&occupied.some(b=>a[0]<b[2]+3&&a[2]>b[0]-3&&a[1]<b[3]+3&&a[3]>b[1]-3))return null;occupied.push(a);{const m=/(\d+),(\d{2}) in$/.exec(s);if(m)numHits.push({a,v:m[1]+'.'+m[2]});}ctx.fillStyle=bg;ctx.fillRect(a[0],a[1],w,18);ctx.strokeStyle=ink;ctx.lineWidth=.6;ctx.strokeRect(a[0],a[1],w,18);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=ink;ctx.fillText(s,x,y);return a;}
+function sideStroke(s,color){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2.7;for(const [a,b] of s.parts){ctx.moveTo(...move(a));ctx.lineTo(...move(b));}ctx.stroke();}
+function draw(){const W=cv.clientWidth,H=cv.clientHeight,D=Math.min(2,window.devicePixelRatio||1);if(!W||!H)return;if(cv.width!==Math.round(W*D))cv.width=Math.round(W*D);if(cv.height!==Math.round(H*D))cv.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);ctx.beginPath();ctx.strokeStyle='#dfe9ee';ctx.lineWidth=.7;for(let x=(v.x%48+48)%48;x<W;x+=48){ctx.moveTo(x,0);ctx.lineTo(x,H);}for(let y=(v.y%48+48)%48;y<H;y+=48){ctx.moveTo(0,y);ctx.lineTo(W,y);}ctx.stroke();hit=[];numHits=[];if(!doc)return;if(mergePreview?.strip){drawStrip();return;}if(mergePreview){for(const q of (mergePreview.automatic?[mergePreview.cut.pts]:mergePreview.outlines))pathDraw(q,'#007d72',2);if(mergePreview.automatic){const m=mergePreview,occ=[];if(visual){const color=visual.i===4?'#7751b0':'#008477';for(const p of visual.parts){for(const q of p.paths)pathDraw(q,color,3);const q=p.paths[Math.floor(p.paths.length/2)];if(q?.length===2)label(fmt(p.len)+' in',move([(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2]),color,'#fff',occ);}}else {const [x,y,X,Y]=m.bound;if(m.cut?.codes.length)label(m.cut.codes[0],move([(x+X)/2,(y+Y)/2]),'#00695c','#e4f5ee',occ);if($('scope').value!=='off')for(const [i,l,p,dx,dy] of [[3,'L1',[x,(y+Y)/2],18,0],[4,'L2',[X,(y+Y)/2],-18,0],[5,'W1',[(x+X)/2,y],0,-14],[6,'W2',[(x+X)/2,Y],0,14]]){const z=m.doc.kind==='bottom'?bottomSource(m.doc.entry,i+12):joinedSources(m.doc.entry,i);if(!z)continue;const [X,Y]=move(p);label(l+' · '+fmt(z.reduce((n,a)=>n+a.len,0))+' in',[X+dx,Y+dy],i===4?'#7751b0':'#008477','#fff',occ);}}}if(!mergePreview.clean){pathDraw(mergePreview.seam,'#a85312',2,[6,4]);pathDraw(mergePreview.seam2,'#7852ac',1.5,[2,5]);}return;}const rs=showPaths(),occ=[],u=doc.unit;
+for(const r of rs)if(framePath(r))pathDraw(r.pts,'#b2c2ca',.85,[6,5]);for(const r of rs)if(!framePath(r)&&(!r.region||r===sel))pathDraw(r.pts,r===sel?'#008477':'#6c89a4',r===sel?2.1:.95);
+if(mergeFirst&&mode==='merge')pathDraw(trace(mergeFirst.r,mergeFirst.e.a,mergeFirst.e.b),'#bd6816',3);
+if(sel&&$('showbox').checked)pathDraw(box(sel).p,'#b0a482',.85,[4,5]);
+if(doc.kind==='top'&&!visual){for(const r of rs){const a=item().top.get(r);if(r!==sel)continue;const z=topSides(r);if(z){sideStroke(a?.flip?z.R:z.L,'#008477');sideStroke(a?.flip?z.L:z.R,'#7751b0');}}}
+for(const l of doc.labels){if(l.page!==page()||!l.code||$('pen').value&&l.pen!==+$('pen').value)continue;const a=label(l.text,move(l.p),l.r&&!l.r.frame?'#00695c':'#86601a',l.r&&!l.r.frame?'#e4f5ee':'#fff3dc',occ);if(a)hit.push({a,r:l.r});}
+const scope=$('scope').value;let budget=scope==='compact'?12:scope==='all'?100:150;const picked=scope==='all'?[...(sel?[sel]:[]),...rs.filter(r=>!r.frame&&!r.symbol&&!r.region&&r!==sel)]:sel&&!sel.symbol?[sel]:[];
+if(scope!=='off'&&!visual)for(const r of picked){if(!budget)break;for(const e of [...edges(r)].sort((a,b)=>Number(b===edge)-Number(a===edge)||b.len-a.len)){if(!budget)break;const hot=e===edge;if(!hot&&(scope==='compact'&&(e.len/u<1||e.len*v.s<22)||scope==='all'&&e.len*v.s<12))continue;let [x,y]=move(pos(r,(e.a+e.b)/2));if(x<0||x>W||y<0||y>H){const s=trace(r,e.a,e.b);let best=-1;for(let i=1;i<s.length;i++){const a=move(s[i-1]),b=move(s[i]),dx=b[0]-a[0],dy=b[1]-a[1];let lo=0,hi=1;for(const [P,Q] of [[-dx,a[0]],[dx,W-a[0]],[-dy,a[1]],[dy,H-a[1]]]){if(!P){if(Q<0){lo=1;hi=0;}continue;}if(P<0)lo=Math.max(lo,Q/P);else hi=Math.min(hi,Q/P);}const len=(hi-lo)*Math.hypot(dx,dy);if(hi>=lo&&len>best){best=len;x=a[0]+dx*(lo+hi)/2;y=a[1]+dy*(lo+hi)/2;}}}for(const [dx,dy] of [[0,12],[0,-12],[26,0],[-26,0]])if(label((doc.ok?'':'~')+fmt(e.len/u)+' in',[x+dx,y+dy],hot?'#97400b':'#176369',hot?'#ffedd9':'#fafffd',occ,hot)){budget--;break;}}}
+if(visual){const color=visual.i===4?'#7751b0':'#008477';for(const a of visual.parts){if(a.d!==doc||a.page!==page())continue;for(const p of a.paths)pathDraw(p,color,3);const k=a.paths[Math.floor(a.paths.length/2)];if(k?.length) {const center=k.length===2?[(k[0][0]+k[1][0])/2,(k[0][1]+k[1][1])/2]:k[Math.floor(k.length/2)];const [x,y]=move(center);label(fmt(a.len)+' in',[x+12,y-12],color,'#fff',occ);}}}
+if(edge&&sel&&!visual)pathDraw(trace(sel,edge.a,edge.b),'#d36b13',2.7);for(const l of legs)pathDraw(l.p,'#be5a12',2,[6,3]);for(const p of points){ctx.beginPath();ctx.fillStyle='#b85510';ctx.arc(...move(p.at),4,0,TAU);ctx.fill();}}
+function newItem(n){return {val:[n,'','',...Array(23).fill(null)],top:new Map(),sources:new Map()};}
+function arrowOutline(r){
+ if(!r.closed||r.pts.length<8||r.pts.length>250)return false;
+ const span=Math.hypot(r.bound[2]-r.bound[0],r.bound[3]-r.bound[1]);if(!span)return false;
+ const ps=r.pts.slice(0,-1), tolerance=span*.017;
+ for(let pass=0;pass<4&&ps.length>7;pass++)for(let i=ps.length-1;i>=0&&ps.length>7;i--){const a=ps[(i+ps.length-1)%ps.length],b=ps[i],c=ps[(i+1)%ps.length],x=c[0]-a[0],y=c[1]-a[1],n=x*x+y*y;if(!n)continue;const t=((b[0]-a[0])*x+(b[1]-a[1])*y)/n;if(t>=0&&t<=1&&dist(b,[a[0]+t*x,a[1]+t*y])<=tolerance)ps.splice(i,1);}
+ if(ps.length!==7&&ps.length!==9)return false;
+ const shapes=ps.length===7?[[[0,1],[1,.49],[.37,.49],[.37,0],[-.37,0],[-.37,.49],[-1,.49]]]:[[[0,1],[1,.5],[.76,.29],[.23,.56],[.23,0],[-.23,0],[-.23,.56],[-.76,.29],[-1,.5]],[[0,1],[1,.51],[.8,.32],[.22,.64],[.22,0],[-.22,0],[-.22,.64],[-.8,.32],[-1,.51]]];
+ const N=ps.length,M=(N-1)/2;
+ for(let start=0;start<N;start++)for(const step of [1,-1]){const a=Array.from({length:N},(_,i)=>ps[(start+step*i+N)%N]);const b=[(a[M][0]+a[M+1][0])/2,(a[M][1]+a[M+1][1])/2],L=dist(a[0],b);if(L<span*.42)continue;const x=(a[0][0]-b[0])/L,y=(a[0][1]-b[1])/L;
+  const z=a.map(p=>[(p[0]-b[0])*y-(p[1]-b[1])*x,((p[0]-b[0])*x+(p[1]-b[1])*y)/L]),w=Math.max(...z.map(p=>Math.abs(p[0])));if(w/L<.18||w/L>1.25)continue;
+  const stem=Math.abs(z[M][0]-z[M+1][0])/(2*w);if(stem<.07||stem>.56||z[1][0]*z[N-1][0]>=0)continue;const sign=Math.sign(z[1][0]);
+  for(const t of shapes){const dif=z.map(([X,Y],i)=>Math.hypot(X*sign/w-t[i][0],Y-t[i][1]));if(Math.max(...dif)<.25&&dif.reduce((s,k)=>s+k*k,0)/N<.019)return true;}
+ }
+ return false;
+}
+
+function isDirectionStroke(r){
+ if(r.closed)return arrowOutline(r);
+ const pts=r.pts;if(pts.length<7||pts.length>40)return false;
+ const span=Math.hypot(r.bound[2]-r.bound[0],r.bound[3]-r.bound[1]);
+ if(dist(pts[0],pts.at(-1))>span*.44)return false;
+ return arrowOutline(build(r,[...pts,pts[0]],[]));
+}
+
+function recheckMarks(d){
+ d.markCount=0;
+ for(const rs of d.pages.values()){
+  const ink=rs.filter(r=>!r.frame), envelope=ink.reduce((m,r)=>Math.max(m,Math.hypot(r.bound[2]-r.bound[0],r.bound[3]-r.bound[1])),0);
+  for(const r of rs){
+   if(r.arrow==null)r.arrow=isDirectionStroke(r);
+   const [l,b,R,T]=r.bound,size=Math.hypot(R-l,T-b), hasPartCode=r.codes.some(s=>/TOP/i.test(s));
+   r.symbol=r.arrow||d.markRules.has(r);
+   if(r.symbol&&!r.frame)d.markCount++;
+   r.weakTop=!hasPartCode&&size<envelope*.19;
+  }
+ }
+}
+
+// Reconstruct bounded regions by splitting ink at junctions, keeping the original stroke geometry.
+function regionFaces(d,rs){
+ const closed=rs.filter(r=>r.closed&&!r.frame&&!r.arrow), page=rs[0].page, seg=[];
+ const refs=new Map();for(const r of rs)for(const i of r.id.slice(1).split('+').map(Number))if(i)refs.set(i,r);
+ for(let i=0;i<d.raw.length;i++){
+  const raw=d.raw[i],r=refs.get(i+1);if(raw.page!==page||!r||raw.inkSymbol||r.arrow||d.markRules.has(r)||r.closed&&!r.frame)continue;
+  for(let k=1;k<raw.pts.length;k++){const a=raw.pts[k-1],b=raw.pts[k],x=b[0]-a[0],y=b[1]-a[1],n=x*x+y*y;if(n<=E)continue;seg.push({a,b,x,y,n,bd:bounds([a,b]),cuts:[0,1],dash:!!raw.dash,frame:r.frame||raw.dash,pen:raw.pen});}
+ }
+ if(!seg.some(s=>s.frame)||seg.length>18000)return [];
+ const tol=.08, cross=(x,y,u,v)=>x*v-y*u;
+ function project(p,s){const t=((p[0]-s.a[0])*s.x+(p[1]-s.a[1])*s.y)/s.n;if(t>=-E&&t<=1+E&&dist(p,[s.a[0]+s.x*t,s.a[1]+s.y*t])<=tol)s.cuts.push(clamp(t,0,1));}
+ seg.sort((a,b)=>a.bd[0]-b.bd[0]);let comparisons=0;
+ for(let i=0;i<seg.length;i++){const a=seg[i];for(let k=i+1;k<seg.length&&seg[k].bd[0]<=a.bd[2]+tol;k++){if(++comparisons>3e6)return [];const b=seg[k];if(a.pen!==b.pen||b.bd[3]<a.bd[1]-tol||b.bd[1]>a.bd[3]+tol)continue;
+  const x=b.a[0]-a.a[0],y=b.a[1]-a.a[1],z=cross(a.x,a.y,b.x,b.y);
+  if(Math.abs(z)>E){const t=cross(x,y,b.x,b.y)/z,u=cross(x,y,a.x,a.y)/z;if(t>=-E&&t<=1+E&&u>=-E&&u<=1+E){a.cuts.push(clamp(t,0,1));b.cuts.push(clamp(u,0,1));}}
+  project(a.a,b);project(a.b,b);project(b.a,a);project(b.b,a);
+ }}
+ const vertices=[],bins=new Map(),links=new Map();
+ function vertex(p,pen){const [x,y]=p.map(z=>Math.floor(z/tol));for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=bins.get([pen,x+i,y+j].join('/'))||[];for(const v of a)if(dist(v.p,p)<=tol)return v;}
+  const key=[pen,x,y].join('/'),v={p,pen,id:vertices.length,adj:[]};vertices.push(v);if(!bins.has(key))bins.set(key,[]);bins.get(key).push(v);return v;}
+ for(const s of seg){const ts=s.cuts.sort((a,b)=>a-b);let prev=null;for(const t of ts){const v=vertex([s.a[0]+s.x*t,s.a[1]+s.y*t],s.pen);if(prev&&v!==prev){const key=[Math.min(prev.id,v.id),Math.max(prev.id,v.id)].join('/');if(!links.has(key)){const e={v:prev,to:v,cut:!s.frame,frame:!!s.frame,dash:s.dash,dead:false},f={v,to:prev};e.rev=f;f.rev=e;f.edge=e;e.edge=e;prev.adj.push(e);v.adj.push(f);links.set(key,e);}else{const e=links.get(key);e.cut||=!s.frame;e.frame||=!!s.frame;e.dash||=s.dash;}}prev=v;}}
+ // Prune tick marks and free-ended interior annotations before tracing the boundary.
+ const queue=[];for(const v of vertices){v.degree=v.adj.length;if(v.degree===1)queue.push(v);}
+ for(let i=0;i<queue.length;i++){const v=queue[i];if(v.degree!==1)continue;const e=v.adj.find(a=>!a.edge.dead);if(!e)continue;e.edge.dead=true;v.degree--;if(--e.to.degree===1)queue.push(e.to);}
+ for(const v of vertices){v.adj=v.adj.filter(e=>!e.edge.dead).sort((a,b)=>Math.atan2(a.to.p[1]-v.p[1],a.to.p[0]-v.p[0])-Math.atan2(b.to.p[1]-v.p[1],b.to.p[0]-v.p[0]));v.adj.forEach((e,i)=>e.slot=i);}
+ const faces=[], anchors=d.labels.filter(l=>l.page===page&&(/^(?:UP|DOWN)$/i.test(l.text)||l.code&&!l.r));
+ for(const v of vertices)for(const first of v.adj){if(first.seen)continue;let e=first;const walk=[],provenance=[],dashed=[],visited=new Set();let repeated=false,area=0,cut=0,frame=0;
+  while(!e.seen){e.seen=true;if(visited.has(e.v))repeated=true;visited.add(e.v);walk.push(e.v.p);provenance.push(e.edge.frame&&!e.edge.cut);dashed.push(e.edge.dash);const [x,y]=e.v.p,[X,Y]=e.to.p,[ox,oy]=first.v.p;area+=(x-ox)*(Y-oy)-(y-oy)*(X-ox);const len=dist(e.v.p,e.to.p);if(e.edge.cut)cut+=len;if(e.edge.frame)frame+=len;const out=e.to.adj;e=out[(e.rev.slot+out.length-1)%out.length];}
+  if(e!==first||repeated||walk.length<3||area<2*(U*.6)**2||cut<Math.max(tol,(cut+frame)*.06))continue;
+  const r=build({page,pen:v.pen},[...walk,walk[0]],['V'+(faces.length+1)]);r.region=true;r.referenceEdges=provenance;r.dashedEdges=dashed;r.anchor=anchors.some(l=>l.pen===r.pen&&inside(l.p,r)&&!closed.some(c=>inside(l.p,c)&&c.area<r.area*.98));
+  if(closed.some(c=>Math.abs(c.area-r.area)<r.area*.003&&contains(c.bound,r.bound)&&contains(r.bound,c.bound)))continue;
+  faces.push(r);
+ }
+ const max=faces.reduce((m,r)=>Math.max(m,r.area),0);
+ return faces.filter(r=>r.anchor||r.area>=max*.035);
+}
+function recoverRegions(d){
+ for(const rs of d.pages.values()){
+  for(const r of rs)r.arrow??=isDirectionStroke(r);
+  // An outer rectangle can bound open part strokes even if it encloses no intact contour.
+  for(const r of rs){if(r.frame||!r.closed||r.arrow)continue;const [x,y,X,Y]=r.bound;if(X-x<=E||Y-y<=E||Math.abs(r.area-(X-x)*(Y-y))>(X-x)*(Y-y)*.0001||!r.pts.every(([a,b])=>Math.min(Math.abs(a-x),Math.abs(a-X),Math.abs(b-y),Math.abs(b-Y))<=E))continue;
+   const perimeter=([a,b])=>a>=x-.08&&a<=X+.08&&b>=y-.08&&b<=Y+.08&&Math.min(Math.abs(a-x),Math.abs(a-X),Math.abs(b-y),Math.abs(b-Y))<=.08;
+   if(rs.some(s=>s!==r&&!s.closed&&contains(r.bound,s.bound)&&perimeter(s.pts[0])&&perimeter(s.pts.at(-1))&&(s.pts.some(p=>!perimeter(p))||s.pts.slice(1).some((p,i)=>!perimeter([(p[0]+s.pts[i][0])/2,(p[1]+s.pts[i][1])/2]))))||rs.filter(s=>s!==r&&!s.closed&&contains(r.bound,s.bound)&&[s.pts[0],s.pts.at(-1)].some(perimeter)).length>=2)r.frame=true;
+  }
+  const rawIds=new Set(d.raw.map((s,i)=>s.dash?i+1:0));for(const r of rs){const ids=r.id.slice(1).split('+').map(Number);if(ids.every(i=>rawIds.has(i)))r.frame=true;}
+  const page=rs[0].page, labels=d.labels.filter(l=>l.page===page&&l.code);
+  for(const l of labels)if(l.r?.frame||l.r?.arrow){l.r.codes=l.r.codes.filter(t=>t!==l.text);l.r=null;}
+  const faces=regionFaces(d,rs);rs.push(...faces);d.paths.push(...faces);
+  for(const l of labels)if(!l.r){const hits=faces.filter(r=>r.pen===l.pen&&inside(l.p,r)).sort((a,b)=>a.area-b.area);if(hits[0]){l.r=hits[0];l.r.codes.push(l.text);}}
+ }
+}
+
+
+function rebuildSymbolRegions(d){
+ d.paths=d.paths.filter(r=>!r.region);
+ for(const l of d.labels)if(l.r?.region||d.markRules.has(l.r))l.r=null;
+ for(const [id,rs] of d.pages)d.pages.set(id,rs.filter(r=>!r.region));
+ recoverRegions(d);
+}
+
+function autoTop(d){
+ borderCache.delete(d);delete d.bottomPick;recheckMarks(d);
+ const s=d.entry;for(const [r,a] of s.top)if(a.doc===d)s.top.delete(r);
+ if(d.kind!=='top'||d.blocks.length)return;
+ for(const rs of d.pages.values()){
+  const paths=rs.filter(r=>!r.frame&&!r.symbol&&r.closed&&r.area>0), outer=paths.filter(r=>!paths.some(k=>k!==r&&k.area>r.area*1.02&&contains(k.bound,r.bound)&&(inside(r.pts[0],k)||r.pts.slice(1,12).some(p=>inside(p,k)))));
+  const peak=outer.reduce((m,r)=>Math.max(m,r.area),0);
+  for(const r of paths){const manual=d.topRules.get(r);if(manual?.include===false)continue;
+   const flagged=r.region?r.anchor||r.codes.some(t=>/TOP/i.test(t)):!r.weakTop&&outer.includes(r)&&(r.area>=peak*.06||r.codes.some(t=>/TOP/i.test(t)));
+   if((manual?.include||flagged)&&topSides(r))s.top.set(r,{doc:d,r,flip:!!manual?.flip});
+  }
+ }
+}
+
+// Find the main horizontal run on either end of the contour, not its bounding box.
+const widthCache=new WeakMap();
+function widthRuns(r){
+ if(widthCache.has(r))return widthCache.get(r);
+ const [x0,y0,x1,y1]=r.bound,w=x1-x0,h=y1-y0, bands=new Map(), tol=.08;
+ for(let i=1;i<r.pts.length;i++){
+  let [a,b]=[r.pts[i-1],r.pts[i]];if(a[0]>b[0])[a,b]=[b,a];
+  if(b[0]-a[0]<=tol||Math.abs(b[1]-a[1])>tol)continue;
+  const y=(a[1]+b[1])/2,side=y<y0+h/2?0:1;
+  if(Math.abs(y-(side?y1:y0))>h*.32)continue;
+  const ref=!!r.referenceEdges?.[i-1], k=[side,ref,Math.round(y/tol)].join('/');
+  if(!bands.has(k))bands.set(k,{side,ref,segs:[]});bands.get(k).segs.push([a,b]);
+ }
+ const result={cut:[[],[]],ref:[[],[]]};
+ for(const {side,ref,segs} of bands.values()){
+  const list=result[ref?'ref':'cut'][side];let run=[];
+  const push=()=>{if(!run.length)return;const len=run.reduce((s,[a,b])=>s+dist(a,b),0);if(len>=w*.30)list.push({len,paths:run});run=[];};
+  for(const [a,b] of segs.sort((a,b)=>a[0][0]-b[0][0])){
+   const prev=run.at(-1)?.[1];
+   if(prev&&a[0]-prev[0]>(ref?tol:Math.min(U*.35,w*.022)))push();
+   else if(prev&&dist(prev,a)>tol&&a[0]>prev[0])run.push([prev,a]);
+   if(!prev||a[0]>=prev[0]-tol||!run.length)run.push([a,b]);
+  }push();
+ }
+ for(const list of [...result.cut,...result.ref])list.sort((a,b)=>b.len-a.len);
+ widthCache.set(r,result);return result;
+}
+const measuredWidths=new WeakMap();
+function measuredWidth(r,side){
+ if(!measuredWidths.has(r)){
+  const [x,y,X,Y]=r.bound, swap=([a,b])=>[b,a];
+  const z=topSides({...r,top:null,pts:r.pts.map(swap),bound:[y,x,Y,X]});
+  measuredWidths.set(r,z?[z.L,z.R].map(p=>({len:p.len,paths:p.parts.map(([a,b])=>[swap(a),swap(b)])})):[]);
+ }
+ const p=measuredWidths.get(r)[side], q=widthRuns(r), base=q.cut[side][0]||q.ref[side][0];
+ if(!p||!p.paths.length||!base)return base;
+ const [x,y,X,Y]=r.bound, limit=(Y-y)*.32, end=side?Y:y;
+ return p.len<=1.25*(X-x)&&p.paths.every(e=>e.every(v=>Math.abs(v[1]-end)<=limit))?p:base;
+}
+function topWidths(s){
+ const a=[...s.top.values()].filter(p=>p.doc.kind==='top'&&!p.doc.blocks.length);const out={};
+ const put=(i,p,r)=>{if(r)out[i]={d:p.doc,page:p.r.page,name:pname(p.r),len:r.len/p.doc.unit,paths:r.paths};};
+ if(a.length===1){const q=widthRuns(a[0].r);for(const side of [0,1])if(q.cut[side][0]||q.ref[side][0])put(5+side,a[0],measuredWidth(a[0].r,side));return out;}
+ if(a.length!==2||a[0].doc!==a[1].doc)return out;
+ const joins=pairedSeams(a.map(p=>p.r),a[0].doc.unit);
+ if(joins.length===1){const [low,high]=joins[0],lower=a.find(p=>p.r===low.r),upper=a.find(p=>p.r===high.r);const l=widthRuns(low.r),u=widthRuns(high.r);if(l.cut[0][0])put(5,lower,measuredWidth(low.r,0));if(u.cut[1][0])put(6,upper,measuredWidth(high.r,1));return out;}
+ if(joins.length>1)return out;
+
+ // For split TOP, use matched reference edges only to identify the join;
+ // measure the cut on the opposite side of each piece.
+ const candidates=[];
+ for(const [lower,upper] of [a,[a[1],a[0]]]){
+  const l=widthRuns(lower.r),u=widthRuns(upper.r), lr=l.ref[1][0],ur=u.ref[0][0];
+  if(!lr||!ur||!l.cut[0][0]||!u.cut[1][0]||Math.abs(lr.len-ur.len)>Math.max(lower.doc.unit*.06,Math.min(lr.len,ur.len)*.003))continue;
+  candidates.push({lower,upper,bottom:measuredWidth(lower.r,0),top:measuredWidth(upper.r,1)});
+ }
+ if(candidates.length===1){const q=candidates[0];put(5,q.lower,q.bottom);put(6,q.upper,q.top);}
+ return out;
+}
+
+function joinedSources(s,i){
+ const m=mergePreview;if(!m?.automatic||m.doc.entry!==s||m.doc.kind!=='top'||i<3||i>6)return null;
+ const src=(p,r,moveP)=>({d:m.doc,page:m.page,name:pname(r),len:p.len/m.doc.unit,paths:p.parts.map(e=>e.map(moveP))});
+ const sides=[m.A.r,m.B.r], maps=[m.strip?m.shift:p=>p,m.shift];
+ if(i===3||i===4){const out=sides.flatMap((r,k)=>{const z=topSides(r);if(!z)return [];const flip=!!s.top.get(r)?.flip;const p=((i===3)!==flip)?z.L:z.R;return [src(p,r,maps[k])];});return out.length===2?out:null;}
+ const k=i===5?0:1, w=measuredWidth(sides[k],k);return w?[src({len:w.len,parts:w.paths},sides[k],maps[k])]:null;
+}
+
+const borderCols={br1:9,br2:10,emb:11}, borderCache=new WeakMap();
+function borderBottom(r,u){
+ const [x,y,X,Y]=r.bound, span=X-x, height=Y-y, segments=[];
+ if(!r.closed||r.frame||r.symbol||r.arrow||!(height>0)||span<height*1.4)return null;
+ // Keep only original near-horizontal bottom strokes. Never add a segment across a gap.
+ const levelTol=Math.min(u*.012,height*.025);
+ for(let i=1;i<r.pts.length;i++){
+  const [a,b]=[r.pts[i-1],r.pts[i]],dx=Math.abs(b[0]-a[0]),dy=Math.abs(b[1]-a[1]);
+  if(r.referenceEdges?.[i-1]||r.dashedEdges?.[i-1]||dx<=E||dy>dx*.10||Math.max(a[1],b[1])>y+levelTol)continue;
+  const last=segments.at(-1);
+  if(last&&last.end===i-1){last.path.push(b);last.end=i;last.len+=dist(a,b);}
+  else segments.push({path:[a,b],end:i,len:dist(a,b)});
+ }
+ if(segments.length>1){const first=segments[0],last=segments.at(-1);if(last.end===r.pts.length-1&&dist(last.path.at(-1),first.path[0])<=E){last.path.push(...first.path.slice(1));last.len+=first.len;segments.shift();}}
+ const len=segments.reduce((n,p)=>n+p.len,0);
+ return len>=span*.50?{len,paths:segments.map(s=>s.path),segments:segments.map(s=>s.len)}:null;
+}
+function borderSource(d){
+ if(!Object.hasOwn(borderCols,d.kind)||d.blocks.length)return null;
+ const cached=borderCache.get(d);if(cached&&cached.kind===d.kind&&cached.unit===d.unit)return cached.value;
+ const parts=d.paths.filter(r=>!r.frame&&!r.symbol&&!r.arrow&&r.closed&&!r.region&&!d.markRules.has(r));
+ const labelled=parts.filter(r=>r.codes.some(s=>/BR\s*[12]|BORDER\s*[12]/i.test(s)));
+ const pool=labelled.length?labelled:parts.filter(r=>!parts.some(p=>p!==r&&p.area>r.area*1.01&&contains(p.bound,r.bound)));
+ const candidates=pool.flatMap(r=>{const m=borderBottom(r,d.unit);return m?[{r,m}]:[];});
+ const clusters=[];
+ for(const c of candidates){const g=clusters.find(a=>Math.abs(a[0].m.len-c.m.len)<=d.unit*.01);if(g)g.push(c);else clusters.push([c]);}
+ clusters.sort((a,b)=>b.length-a.length);
+ const winner=clusters[0], best=winner?.[0];let value=null;
+ if(best&&(!clusters[1]||(winner.length>clusters[1].length&&winner.length>candidates.length/2))){const {r,m}=best;value={d,page:r.page,name:pname(r),len:m.len/d.unit,paths:m.paths,segments:m.segments.map(x=>x/d.unit)};}
+ borderCache.set(d,{kind:d.kind,unit:d.unit,value});return value;
+}
+function borderFor(s,i){
+ const kind=i===9?'br1':i===10?'br2':i===11?'emb':null;
+ if(!kind||!s)return null;
+ const files=docs.filter(d=>d.entry===s&&d.kind===kind);
+ if(files.length!==1)return null;
+ return borderSource(files[0]);
+}
+
+
+// BOTTOM: same rules as TOP. Split pieces are joined by their dashed seams;
+// identical copies on the marker are counted once.
+function bottomPick(d){
+ if(d.kind!=='bottom'||d.blocks.length)return null;
+ if(d.bottomPick&&d.bottomPick.unit===d.unit)return d.bottomPick.value;
+ const save=value=>{d.bottomPick={unit:d.unit,value};return value;};
+ const valid=d.paths.filter(r=>r.closed&&r.area>0&&!r.frame&&!r.symbol&&!r.arrow&&!d.markRules.has(r)&&topSides(r));
+ const tagged=r=>r.codes.some(x=>/BTM|BOTTOM|NONSKID/i.test(x));
+ const named=valid.filter(tagged);
+ const sig=rs=>[topSides(rs[0]).L.len+(rs[1]?topSides(rs[1]).L.len:0),topSides(rs[0]).R.len+(rs[1]?topSides(rs[1]).R.len:0)].map(x=>Math.round(x/d.unit*100)).join('/');
+ const pairs=pairedSeams(valid,d.unit).filter(([a,b])=>(tagged(a.r)!==tagged(b.r))||!named.length).filter(([a,b])=>{const m=mergePieces(a,b,d.unit);return m?.clean&&m.cut;});
+ if(pairs.length){
+  const kinds=new Set(pairs.map(p=>sig([p[0].r,p[1].r])));
+  if(kinds.size!==1)return save(null);
+    const st=stripJoin(d,pairs[0][0].r.page);
+    if(st)pairs.sort((p,q)=>{const f=([a,b])=>{const A=st.mp([a.r.bound[0],a.r.bound[1]]),B=st.mp([b.r.bound[0],b.r.bound[1]]);return Math.abs(A[0]-B[0]);};return f(p)-f(q);});
+    const [a,b]=pairs[0];return save({rs:[a.r,b.r],seams:[a,b]});
+ }
+ const pool=named.length?named:valid.filter(r=>!r.weakTop&&(!r.region||r.anchor));
+ if(!pool.length||new Set(pool.map(r=>sig([r]))).size!==1||pool[0].dashedEdges?.some(Boolean))return save(null);
+ return save({rs:[pool[0]],seams:null});
+}
+function bottomSource(s,i){
+ if(!s||i<15||i>20||i===19)return null;
+ const ds=docs.filter(d=>d.entry===s&&d.kind==='bottom');if(ds.length!==1)return null;
+ const d=ds[0],pick=bottomPick(d);if(!pick)return null;
+ const rs=pick.rs,m=mergePreview,joined=m?.automatic&&m.doc===d;
+ const box=bottomCorners(rs[0]);if(!box||rs.some(r=>!bottomCorners(r)))return null;
+ const map=(r,p)=>joined&&(m.B.r===r||m.strip)?p.map(x=>m.shift(x)):p;
+ const src=(r,len,paths)=>({d,page:r.page,name:pname(r),len:len/d.unit,paths:paths.map(p=>map(r,p))});
+ const seg=(r,a,b)=>src(r,dist(a,b),[[a,b]]);
+ if(i===20){
+  // LENGTH ZP CHAIN = LENGTH 1 + WIDTH 1 + WIDTH 2, plus the right side above a step.
+  const base=[15,17,18].flatMap(k=>bottomSource(s,k)||[]);if(base.length!==rs.length+2)return null;
+  const step=bottomStep(rs[0],d.unit);if(!step)return base;
+  const extra=[src(rs[0],step.len,step.parts)];
+  for(const r of rs.slice(1)){const c=bottomCorners(r);extra.push(seg(r,c.br,c.tr));}
+  return [...base,...extra];
+ }
+ if(i===15||i===16)return rs.map(r=>{const c=bottomCorners(r);return i===15?seg(r,c.bl,c.tl):seg(r,c.br,c.tr);});
+ const side=i-17,r=side?rs.at(-1):rs[0],q=widthRuns(r);
+ if(!(q.cut[side][0]||(rs.length===1&&q.ref[side][0])))return null;
+ const c=bottomCorners(r);return [side?seg(r,c.tl,c.tr):seg(r,c.bl,c.br)];
+}
+// Rounded or chamfered corners are measured to the virtual corner where the
+// straight main lines of two adjacent sides meet.
+function bottomStep(r,u){
+ const z=topSides(r);if(!z)return null;
+ const vert=p=>Math.abs(p[1][0]-p[0][0])<=Math.abs(p[1][1]-p[0][1])*.02;
+ const parts=z.R.parts.filter(vert);if(parts.length<2)return null;
+ const main=parts.reduce((m,p)=>!m||dist(...p)>dist(...m)?p:m,null), xMain=(main[0][0]+main[1][0])/2;
+ const ordered=[...z.R.parts].sort((p,q)=>Math.max(q[0][1],q[1][1])-Math.max(p[0][1],p[1][1]));
+ const top=ordered[0], xTop=(top[0][0]+top[1][0])/2;
+ if(!vert(top)||xMain-xTop<u*.1)return null;
+ const run=ordered.filter(p=>vert(p)&&Math.abs((p[0][0]+p[1][0])/2-xTop)<=u*.01);
+ const len=run.reduce((n,p)=>n+dist(...p),0);
+ return len>u*.5?{len,parts:run}:null;
+}
+function bottomCorners(r){
+ if(r.bottomCorners!==undefined)return r.bottomCorners;
+ const z=topSides(r);if(!z)return r.bottomCorners=null;
+ const longest=segs=>segs.reduce((m,s)=>!m||dist(...s)>dist(...m)?s:m,null);
+ const w0=measuredWidth(r,0),w1=measuredWidth(r,1);
+ const [x,y,X,Y]=r.bound;
+ const lines={L:longest(z.L.parts),R:longest(z.R.parts),B:w0?longest(w0.paths.flatMap(p=>p.slice(1).map((q,i)=>[p[i],q]))):[[x,y],[X,y]],T:w1?longest(w1.paths.flatMap(p=>p.slice(1).map((q,i)=>[p[i],q]))):[[x,Y],[X,Y]]};
+ if(Object.values(lines).some(s=>!s||dist(...s)<=E))return r.bottomCorners=null;
+ const meet=([a,b],[c,d])=>{const x1=b[0]-a[0],y1=b[1]-a[1],x2=d[0]-c[0],y2=d[1]-c[1],k=x1*y2-y1*x2;if(Math.abs(k)<=E*Math.hypot(x1,y1)*Math.hypot(x2,y2))return null;const t=((c[0]-a[0])*y2-(c[1]-a[1])*x2)/k;return [a[0]+x1*t,a[1]+y1*t];};
+ const c={bl:meet(lines.L,lines.B),tl:meet(lines.L,lines.T),br:meet(lines.R,lines.B),tr:meet(lines.R,lines.T)};
+ const pad=Math.max(X-x,Y-y)*.05;
+ if(Object.values(c).some(p=>!p||p[0]<x-pad||p[0]>X+pad||p[1]<y-pad||p[1]>Y+pad))return r.bottomCorners=null;
+ return r.bottomCorners=c;
+}
+
+function sourcesFor(s,i){
+ const bottom=bottomSource(s,i);if(bottom)return bottom;
+ const border=borderFor(s,i);if(border)return [border];
+ const joined=joinedSources(s,i);if(joined)return joined;
+ if(i===5||i===6){const w=topWidths(s)[i];if(w)return [w];}
+ if(i in formulas)return formulas[i].flatMap(k=>sourcesFor(s,k));
+ if((i===3||i===4)&&s.top.size)return [...s.top.values()].flatMap(a=>{
+  const z=topSides(a.r);if(!z||a.r.frame||a.doc.kind!=='top')return [];
+  const t=((i===3)!==a.flip)?z.L:z.R;
+  return [{d:a.doc,page:a.r.page,name:pname(a.r),len:t.len/a.doc.unit,paths:t.parts}];});
+ return s.sources.get(i)||[];
+}
+function traceResult(s,i,dest){if(mergePreview?.automatic&&mergePreview.doc.entry===s&&((mergePreview.doc.kind==='top'&&i>=3&&i<=6)||(mergePreview.doc.kind==='bottom'&&i>=15&&i<=20))&&!dest){const parts=sourcesFor(s,i);if(parts.length){visual={s,i,parts};tracePane();refresh();return;}}stopMerge();const parts=sourcesFor(s,i);if(!parts.length)return;
+ const f=dest||parts.find(a=>a.d===doc&&a.page===page())||parts[0];show(f.d);$('page').value=f.page;penOptions();reset();
+ visual={s,i,parts};fit();tracePane();refresh();$('draw').scrollIntoView?.({block:'nearest',behavior:'smooth'});
+}
+function tracePane(){const el=$('traceBox');el.hidden=!visual;if(!visual)return;const {s,i,parts}=visual, current=parts.filter(a=>a.d===doc&&a.page===page());
+ const n=displayed(s)[i];$('traceTitle').textContent=`${s.val[0]} · ${cols[i-3].t} · ${cols[i-3].l}`;
+ const breakdown=parts.flatMap(a=>a.segments||[a.len]), ns=breakdown.map(fmt);const supported=parts.reduce((sum,p)=>sum+p.len,0), partsCents=breakdown.reduce((n,p)=>n+Math.round(Number(inchText(p))*100),0), symbol=partsCents===Math.round(Number(inchText(n))*100)?'=':'≈';
+ $('traceFormula').textContent=(Math.abs(supported-n)<1e-8?`${ns.slice(0,16).join(' + ')}${ns.length>16?' + …':''} ${symbol} ${fmt(n)} in`:`${fmt(n)} in · Chỉ có nét nguồn cho ${fmt(supported)} in`)+` · ${current.length}/${parts.length} phần đo trên marker này`;
+ const h=$('traceFiles'),groups=new Map();h.replaceChildren();for(const a of parts){const k=a.d.id+'/'+a.page;if(!groups.has(k))groups.set(k,a);}
+ if(groups.size>1)for(const a of groups.values()){const b=btn(`${a.d.name} · M${a.page}`,()=>traceResult(s,i,a));b.setAttribute('aria-pressed',String(a.d===doc&&a.page===page()));h.append(b);}
+}
+function clearTrace(){visual=null;tracePane();}
+function updateAuto(){clearTrace();bomRows();refresh();}
+function ingest(name,text){const itemName=(name.indexOf('_')>0?name.split('_')[0]:name.replace(/(?:\.(?:plx|plt|hpgl|hpg|hp2|prn|txt|gl))+$/i,'')).trim()||name,key=itemName.toUpperCase(),x={...parse(text),name,itemName,id:docs.length,unit:U,ok:true,topRules:new Map(),markRules:new Set(),kind:classifyName(name)};for(const r of x.raw)r.inkSymbol=isDirectionStroke(build(r,r.pts,[]));x.paths=join(x.raw);identify(x);recoverRegions(x);if(!items.has(key))items.set(key,newItem(itemName));x.entry=items.get(key);docs.push(x);autoTop(x);return x;}
+function reset(){mergeFirst=mergePreview=null;sel=edge=null;points=[];legs=[];mode='';}function penOptions(){opts($('pen'),[['','Tất cả bút'],...[...new Set((doc?.pages.get(page())||[]).map(r=>r.pen))].map(p=>[p,'Bút '+p])]);}
+function show(d){clearTrace();if(d!==doc){doc=d;reset();opts($('page'),[...d.pages.keys()].map(i=>[i,'Marker '+i]));penOptions();$('unit').value=d.unit;fit();}fileRows();bomRows();refresh();}
+function fileRows(){const h=$('fileRows'),f=$('filter').value.trim().toUpperCase();h.replaceChildren();const rs=docs.filter(d=>d.name.toUpperCase().includes(f)||d.itemName.toUpperCase().includes(f));if(!rs.length){const c=h.insertRow().insertCell();c.colSpan=2;c.textContent=docs.length?'Không có file phù hợp.':'Kéo thả file để bắt đầu.';}for(const d of rs){const tr=h.insertRow();tr.classList.toggle('active',d===doc);const b=btn(d.name,()=>show(d),'fbtn');b.title=d.name;tr.insertCell().append(b);const z=node('select');z.setAttribute('aria-label','Bedding Parts: '+d.name);opts(z,Object.entries(types).map(([k,t])=>[k,t[0]]));z.value=d.kind;z.onchange=()=>{d.kind=z.value;autoTop(d);show(d);};tr.insertCell().append(z);}}
+function head(){const a=$('bomHead').insertRow(),b=$('bomHead').insertRow();for(const [i,x] of ['ITEM','SIZE','CATEGORY'].entries()){const t=node('th',x,i===0?'item':'');t.rowSpan=2;t.scope='col';if(i===0){const f=btn('▾',openItemFilter,'fbtn2');f.id='itemFilterBtn';f.title='Lọc ITEM';f.setAttribute('aria-label','Lọc cột ITEM');t.append(f);}a.append(t);}groups.forEach(([g,x],i)=>{const th=node('th',g,'g'+i);th.colSpan=x.length;th.scope='colgroup';a.append(th);for(const n of x)b.append(node('th',n,'g'+i));});}
+function paintCell(c,s,i,n){if(n!=null&&sourcesFor(s,i).length){const b=btn(fmt(n),()=>traceResult(s,i),'traceValue');b.dataset.v=inchText(n);b.title='Tô các cạnh tạo ra số đo';b.setAttribute('aria-label',cols[i-3].t+' '+cols[i-3].l+': '+fmt(n)+' inch, xem nét nguồn');c.replaceChildren(b);return true;}if(i in formulas){c.textContent=n==null?'':fmt(n);if(n!=null)c.dataset.v=inchText(n);else delete c.dataset.v;return true;}return false;}
+function bomRows(){const h=$('bomBody');h.replaceChildren();if(!items.size){const c=h.insertRow().insertCell();c.colSpan=26;c.textContent='Chưa có file.';}for(const s of items.values()){if(hiddenItems.has(s.val[0]))continue;const row=h.insertRow(),a=displayed(s);row.classList.toggle('active',item()===s);for(let i=0;i<a.length;i++){const c=row.insertCell();if(i===0){c.className='item';c.textContent=a[i];continue;}if(paintCell(c,s,i,a[i]))continue;const x=node('input');x.inputMode=i<3?'text':'decimal';x.value=a[i]==null?'':i<3?a[i]:inchText(a[i]);x.setAttribute('aria-label',s.val[0]+' '+(i<3?['ITEM','SIZE','CATEGORY'][i]:cols[i-3].t+' '+cols[i-3].l));x.onchange=()=>{const z=x.value.trim(),n=i<3?z:z===''?null:/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(z)?Number(z.replace(',','.')):NaN;if(typeof n==='number'&&!Number.isFinite(n)){x.value=s.val[i]==null?'':i<3?s.val[i]:inchText(s.val[i]);msg('Nhập số inch không âm, ví dụ 23.396.');return;}s.val[i]=n;if(i>=3)x.value=n==null?'':inchText(n);for(const [key,inds] of Object.entries(formulas))if(inds.includes(i))paintCell(row.cells[key],s,Number(key),displayed(s)[key]);};c.append(x);}}$('export').disabled=!items.size;}
+function topTotals(s){const c={l:0,r:0,count:0,ready:true};for(const a of s?.top.values()||[]){const z=topSides(a.r);if(!z||a.doc.kind!=='top')continue;c.l+=(a.flip?z.R:z.L).len/a.doc.unit;c.r+=(a.flip?z.L:z.R).len/a.doc.unit;c.count++;if(!ok(a.doc))c.ready=false;}return c;}
+function topPanel(){const s=item(),on=doc?.kind==='top',z=on&&sel?topSides(sel):null,t=topTotals(s);$('topPanel').hidden=!on;$('topAdd').disabled=!(on&&z&&!s.top.has(sel)&&!doc.blocks.length);$('topClear').disabled=!on;if(!on)return;const nodeList=$('topList'),key=JSON.stringify([...s.top.values()].map(a=>[a.doc.id,a.r.id,a.flip,a.doc.unit,a.doc.ok]));if(key!==lastTop){lastTop=key;nodeList.replaceChildren();for(const a of s.top.values()){const z=topSides(a.r),ln=(a.flip?z.R:z.L).len/a.doc.unit,rn=(a.flip?z.L:z.R).len/a.doc.unit;const line=node('div',null,'chip stack'),row=node('div',null,'flex');const b=btn(pname(a.r)+' · M'+a.r.page,()=>{show(a.doc);$('page').value=a.r.page;penOptions();sel=a.r;edge=null;points=[];legs=[];mode='';fit();refresh();});b.title=a.doc.name;row.append(b,btn('Đổi trái/phải',()=>{a.doc.topRules.set(a.r,{include:true,flip:!a.flip});autoTop(a.doc);updateAuto();}),btn('Bỏ',()=>{a.doc.topRules.set(a.r,{include:false});autoTop(a.doc);updateAuto();}));line.append(node('small',`Trái ${fmt(ln)} in · Phải ${fmt(rn)} in`),row);nodeList.append(line);}}
+$('topTotal').textContent=(z&&!s.top.has(sel)?`Part đang chọn: trái ${fmt(z.L.len/doc.unit)} · phải ${fmt(z.R.len/doc.unit)} in${z.complex?' · kiểm tra biên tô màu':''}. `:sel&&!z?'Chưa có đường bao kín để tự đo. ':'')+`${t.count} part · LENGTH 1: ${fmt(t.count?t.l:null)} in · LENGTH 2: ${fmt(t.count?t.r:null)} in`+(t.count?' · Đã tự điền vào bảng.':' · Chưa nhận diện được viền TOP. Có thể dùng Thước đo nhiều điểm.')+(doc.markCount?' · Đã loại '+doc.markCount+' nét ký hiệu.':'');}
+function commit(indices,values){const s=item();if(!s)return false;if(indices.some((i,k)=>s.val[i]!=null&&Math.abs(s.val[i]-values[k])>1e-8)&&!window.confirm('Ô đích đã có số. Thay bằng kết quả đang đo?'))return false;indices.forEach((i,k)=>s.val[i]=values[k]);bomRows();return true;}
+function updateEdges(){const a=sel?edges(sel):[],k=sel?`${doc.id}/${sel.id}/${doc.unit}/${doc.ok}`:'none',h=$('edgeList');if(k!==lastEdges){lastEdges=k;h.replaceChildren();if(!a.length)h.textContent='Chọn part hoặc nét trên bản vẽ.';for(const e of a)h.append(btn(`Cạnh ${e.id} · ${doc.ok?'':'~'}${fmt(e.len/doc.unit)} in`,()=>{edge=e;refresh();}));}Array.from(h.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(a[i]===edge)));}
+const measureLen=()=>legs.reduce((s,k)=>s+k.len,0),value=()=>!ok()?null:$('source').value==='edge'?edge?edge.len/doc.unit:null:measureLen()>0?measureLen()/doc.unit:null;
+function field(){const widths=item()?topWidths(item()):{};const k=doc?doc.id+'/'+doc.kind+'/'+Boolean(item()?.top.size)+'/'+Object.keys(widths).join(',')+'/'+Boolean(mergePreview?.automatic)+'/'+[9,10,11].filter(i=>borderFor(item(),i)).join(',')+'/'+[15,16,17,18,20].filter(i=>bottomSource(item(),i)).join(','):'none';const t=types[doc?.kind||'none'];if(k!==kfield){kfield=k;opts($('field'),[['','Chọn cột BOM…'],...cols.flatMap((x,i)=>x.g===t[1]&&!((i+3) in formulas)&&!(t[1]===0&&item()?.top.size&&i<2)&&!widths[i+3]&&!joinedSources(item(),i+3)&&!borderFor(item(),i+3)&&!bottomSource(item(),i+3)?[[i+3,x.t+' · '+x.l]]:[])]);if(t[2])$('field').value=t[2];}$('activeGroup').textContent=doc?doc.itemName+' · '+t[0]:'Chưa có file';const n=value();$('saveValue').disabled=n==null||!$('field').value;$('valueHint').textContent=n==null?'Chọn cạnh hoặc dùng thước đo nhiều điểm.':fmt(n)+' in';}
+function refresh(){$('mergePick').disabled=!doc;$('mergePick').textContent=mergePreview?'Bỏ ghép sơ đồ':mode==='merge'?'Hủy chọn ghép':'Ghép sơ đồ';$('mergePick').setAttribute('aria-pressed',String(!!mergePreview||mode==='merge'));const u=doc?.unit||U,approx=doc?.ok?'':'~',shown=mergePreview?.strip?sel:mergePreview?.automatic?mergePreview.cut:sel,b=shown?box(shown):null;$('draw').classList.toggle('empty',!doc);$('item').textContent=doc?.itemName||'—';$('part').textContent=shown?pname(shown)+(mergePreview?.automatic?' · đã ghép':shown.closed?'':' · hở'):'—';$('perim').textContent=shown?.closed?approx+fmt(shown.cum.at(-1)/u)+' in':'—';$('count').textContent=shown?edges(shown).length:'—';$('box').textContent=b?approx+fmt(b.l/u)+' × '+fmt(b.w/u)+' in':'—';const w=$('fileNote');w.hidden=!doc?.blocks.length;w.classList.toggle('warn',!w.hidden);w.textContent=w.hidden?'':'Không tự đo được file này: '+doc.blocks.join(' ');
+for(const id of ['page','pen','apply','fit','minus','plus','pick','framePick','symbolPick','measure'])$(id).disabled=!doc;$('pick').setAttribute('aria-pressed',String(mode==='pick'));$('symbolPick').setAttribute('aria-pressed',String(mode==='symbol'));$('framePick').setAttribute('aria-pressed',String(mode==='frame'));$('measure').setAttribute('aria-pressed',String(mode==='measure'));$('undo').disabled=!points.length;$('clear').disabled=!points.length&&mode!=='measure';$('routeWrap').hidden=$('measureMode').value!=='contour';$('measureTotal').textContent=points.length>1?`${approx}${fmt(measureLen()/u)} in`:points.length?'1 điểm':'';$('measureTotal').title=points.length>1?points.length+' điểm · bấm để đưa vào thanh cộng':'';$('rawPart').disabled=!(ok()&&sel);$('rawMeasure').disabled=!(ok()&&measureLen()>0);updateEdges();topPanel();field();paint();}
+function calculate(){legs=[];for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(sel&&$('measureMode').value==='contour'){const L=sel.cum.at(-1);let d=b.s-a.s;if(sel.closed){const f=(d+L)%L,g=f-L,m=$('route').value;d=m==='forward'?f:m==='backward'?(f?g:0):f<=-g?f:g;}legs.push({p:trace(sel,a.s,a.s+d),len:Math.abs(d)});}else legs.push({p:[a.at,b.at],len:dist(a.at,b.at)});}}
+function choose(r){if(sel!==r){sel=r;edge=null;points=[];legs=[];}mode='';refresh();}
+function clickAt(x,y){if(!doc)return;
+ const nh=[...numHits].reverse().find(({a})=>x>=a[0]-2&&y>=a[1]-2&&x<=a[2]+2&&y<=a[3]+2);
+ if(nh){calcAdd(nh.v);msg('Đã thêm '+nh.v.replace('.',',')+' vào thanh cộng nhanh.');return;}
+ if(mergePreview?.strip){stripClick(x,y);return;}
+ if(mergePreview)return;if(mode==='merge')return pickMerge(world(x,y),showPaths());if(visual){clearTrace();paint();}const p=world(x,y),rs=showPaths(),parts=rs.filter(r=>!r.frame&&!r.symbol);if(mode==='symbol'){const k=nearest(p,rs.filter(r=>!r.frame&&!r.region));if(!k||k.d*v.s>13)return msg('Bấm sát nét ký hiệu cần loại.');if(k.r.arrow)return msg('Mũi tên chỉ hướng này đã được loại khỏi số đo.');if(doc.markRules.has(k.r))doc.markRules.delete(k.r);else doc.markRules.add(k.r);reset();rebuildSymbolRegions(doc);autoTop(doc);msg(k.r.symbol?'Đã loại nét ký hiệu khỏi số đo.':'Đã cho phép đo lại nét.');return updateAuto();}if(mode==='frame'){const k=nearest(p,rs);if(!k||k.d*v.s>13)return msg('Bấm sát nét khung.');k.r.frame=!k.r.frame;if(k.r.frame){item().top.delete(k.r);if(sel===k.r){sel=edge=null;points=[];legs=[];}} mode='';autoTop(doc);msg(k.r.frame?'Đã đánh dấu nét khung marker.':'Đã bỏ đánh dấu khung.');return updateAuto();}
+if(mode==='measure'){if(points.length>=200)return msg('Tối đa 200 điểm.');const c=$('measureMode').value==='contour';if(c&&!sel)return msg('Chọn đường bao part trước.');const k=nearest(p,c?[sel]:parts);if(c&&(!k||k.d*v.s>16))return msg('Bấm sát đường bao đang chọn.');const a=k&&k.d*v.s<=(c?16:10)?k:{at:p};if(!points.length||dist(points.at(-1).at,a.at)>E){points.push(a);calculate();refresh();}return;}
+const k=nearest(p,parts);if(mode==='pick'){if(k&&k.d*v.s<=15)choose(k.r);else msg('Chưa chọn được nét. Bấm sát cạnh hoặc phóng to.');return;}const h=hit.find(({a,r})=>r&&!r.frame&&parts.includes(r)&&x>=a[0]&&y>=a[1]&&x<=a[2]&&y<=a[3]);if(h)return choose(h.r);const inner=parts.filter(r=>r.closed&&inside(p,r)).sort((a,b)=>Number(!!b.codes.length)-Number(!!a.codes.length)||a.area-b.area)[0];if(k&&k.d*v.s<=8&&(!inner||k.r===inner||k.r.codes.length))choose(k.r);else choose(inner||(k&&k.d*v.s<=14?k.r:null));}
+function at(e){const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];}
+cv.addEventListener('pointerdown',e=>{if(!doc||pan||![0,1].includes(e.button))return;e.preventDefault();pan={id:e.pointerId,p:at(e),x:v.x,y:v.y,b:e.button,m:false};cv.setPointerCapture(e.pointerId);});cv.addEventListener('pointermove',e=>{if(pan?.id!==e.pointerId)return;const [x,y]=at(e),dx=x-pan.p[0],dy=y-pan.p[1];if(!pan.m&&Math.hypot(dx,dy)<5)return;pan.m=true;cv.classList.add('grab');v.x=pan.x+dx;v.y=pan.y+dy;paint();});cv.addEventListener('pointerup',e=>{if(pan?.id!==e.pointerId)return;const q=pan;pan=null;cv.classList.remove('grab');if(!q.m&&q.b===0&&dist(q.p,at(e))<5)clickAt(...at(e));});for(const k of ['pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{if(pan?.id===e.pointerId){pan=null;cv.classList.remove('grab');}});
+function zoom(f,x=cv.clientWidth/2,y=cv.clientHeight/2){const s=clamp(v.s*f,1e-12,1e8),k=s/v.s;v={s,x:x-(x-v.x)*k,y:y-(y-v.y)*k};paint();}cv.addEventListener('wheel',e=>{if(doc){e.preventDefault();zoom(e.deltaY<0?1.18:1/1.18,...at(e));}},{passive:false});
+async function openFiles(list){if(!list?.length||busy)return;busy=true;$('browse').disabled=true;let first=null,count=0;const errs=[];try{for(const f of list){try{if(f.size>12*1024*1024)throw Error('Vượt giới hạn 12 MB/file.');const d=ingest(f.name,await f.text());first??=d;count++;}catch(e){errs.push(f.name+': '+e.message);}}if(first){$('filter').value='';show(first);}msg(`${count?`Đã mở ${count} file.`:'Không mở được file.'} ${errs.join(' | ')}`);}finally{busy=false;$('files').value='';$('browse').disabled=false;}}
+const hasFiles=e=>Array.from(e.dataTransfer?.types||[]).includes('Files')||!!e.dataTransfer?.files?.length;
+window.addEventListener('dragover',e=>{if(hasFiles(e))e.preventDefault();});$('draw').addEventListener('dragover',e=>{if(hasFiles(e)){e.preventDefault();e.dataTransfer.dropEffect='copy';$('draw').classList.add('hot');}});$('draw').addEventListener('dragleave',e=>{if(!$('draw').contains(e.relatedTarget))$('draw').classList.remove('hot');});window.addEventListener('drop',e=>{if(hasFiles(e)){e.preventDefault();$('draw').classList.remove('hot');openFiles(e.dataTransfer.files);}});
+$('browse').onclick=()=>$('files').click();$('files').onchange=e=>openFiles(e.target.files);$('filter').oninput=fileRows;$('page').onchange=()=>{reset();clearTrace();penOptions();bomRows();fit();refresh();};$('pen').onchange=()=>{reset();clearTrace();bomRows();fit();refresh();};$('fit').onclick=fit;$('minus').onclick=()=>zoom(.8);$('plus').onclick=()=>zoom(1.25);$('scope').onchange=$('showbox').onchange=paint;
+$('apply').onclick=()=>{const n=+$('unit').value;if(!doc||!(n>=1e-6&&n<=1e8))return msg('Nhập tỉ lệ hợp lệ.');doc.unit=n;updateAuto();msg('Đã cập nhật tỉ lệ.');};
+$('mergePick').onclick=()=>{if(!doc)return;if(mergePreview||mode==='merge'){stopMerge();msg('Đã trở về sơ đồ gốc.');}else{clearTrace();reset();const st=stripJoin(doc,page()),m=autoJoin(doc,page());if(st||m){mergePreview=st?{...(m||{}),automatic:!!m,strip:st,doc,page:page(),bound:st.bound,shift:st.mp}:{...m,doc,page:page(),automatic:true};bomRows();fit();msg(st?'Đã xếp chồng 2 sơ đồ theo đường nét đứt.'+(m?' Số đo các cạnh cùng phía được cộng chung.':''):'Đã ghép theo hai đường nét đứt và tính chung như một bản cắt.');refresh();return;}mode='merge';msg('Không thấy một cặp đường nét đứt khớp duy nhất. Bấm cạnh ghép của part thứ nhất, rồi bấm cạnh ghép của part thứ hai.');}refresh();};
+$('symbolPick').onclick=()=>{if(mergePreview||mode==='merge')stopMerge();mode=mode==='symbol'?'':'symbol';msg(mode?'Bấm sát ký hiệu để loại hoặc khôi phục nét đã đánh dấu.':'');refresh();};
+$('pick').onclick=()=>{if(mergePreview||mode==='merge')stopMerge();mode=mode==='pick'?'':'pick';msg(mode?'Bấm sát nét part để chọn.':'');refresh();};$('framePick').onclick=()=>{if(mergePreview||mode==='merge')stopMerge();mode=mode==='frame'?'':'frame';msg(mode?'Bấm sát viền để đánh dấu hoặc bỏ đánh dấu khung.':'');refresh();};$('measure').onclick=()=>{if(mergePreview||mode==='merge')stopMerge();if(mode!=='measure'&&$('measureMode').value==='contour'&&!sel)return msg('Chọn nét hoặc đường bao trước.');mode=mode==='measure'?'':'measure';msg(mode?'Bấm lên sơ đồ để đặt điểm đo. Bấm lại cây thước để dừng.':'');refresh();};$('undo').onclick=()=>{points.pop();calculate();refresh();};$('clear').onclick=()=>{points=[];legs=[];mode='';refresh();};$('measureMode').onchange=()=>{points=[];legs=[];refresh();};$('route').onchange=()=>{calculate();refresh();};document.addEventListener('keydown',e=>{if(e.key==='Escape'){stopMerge();mode='';refresh();}});
+$('topAdd').onclick=()=>{if($('topAdd').disabled)return;doc.topRules.set(sel,{include:true,flip:false});autoTop(doc);updateAuto();};
+$('topClear').onclick=()=>{if(!doc)return;doc.topRules.clear();autoTop(doc);updateAuto();};$('traceClose').onclick=()=>{clearTrace();refresh();};
+$('source').onchange=$('field').onchange=field;$('saveValue').onclick=()=>{const i=+$('field').value,n=value();if(i<3||i>=26||i in formulas||n==null)return;if(commit([i],[n])){const src=$('source').value==='edge'?[{d:doc,page:page(),len:n,paths:[trace(sel,edge.a,edge.b)]}]:legs.map(l=>({d:doc,page:page(),len:l.len/doc.unit,paths:[l.p]}));item().sources.set(i,src);bomRows();msg('Đã ghi '+cols[i-3].l+'.');}};
+function inchText(x){
+ const n=Math.round(Number((Math.abs(x)*100).toPrecision(12)));
+ return (x<0&&n?'-':'')+Math.floor(n/100)+'.'+String(n%100).padStart(2,'0');
+}
+function csv(x){if(x==null)return '""';if(typeof x==='number')return inchText(x);let s=String(x);if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+function download(name,rows){const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(csv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=node('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+function bomData(){const a=['ITEM','SIZE','CATEGORY'],b=['','',''];for(const [g,n] of groups){a.push(g,...n.slice(1).map(()=>''));b.push(...n);}return [a,b,...[...items.values()].filter(s=>!hiddenItems.has(s.val[0])).map(displayed)];}$('export').onclick=()=>download('SPECS_DIMENSION_FG_Inch.csv',bomData());
+const hiddenItems=new Set();let filterPop=null;
+function closeFilter(){filterPop?.remove();filterPop=null;}
+function openItemFilter(e){
+ e?.stopPropagation?.();if(filterPop){closeFilter();return;}
+ const names=[...items.values()].map(s=>s.val[0]),pop=node('div',null,'filterPop'),search=node('input'),list=node('div',null,'list'),all=node('input'),allL=node('label');
+ search.type='search';search.placeholder='Tìm item';all.type='checkbox';allL.append(all,' (Chọn tất cả)');
+ const boxes=names.map(n=>{const c=node('input');c.type='checkbox';c.checked=!hiddenItems.has(n);const l=node('label');l.append(c,' '+n);l.dataset.n=n;return {n,c,l};});
+ const sync=()=>{const vis=boxes.filter(b=>!b.l.hidden);all.checked=vis.length&&vis.every(b=>b.c.checked);all.indeterminate=!all.checked&&vis.some(b=>b.c.checked);};
+ list.append(...boxes.map(b=>b.l));boxes.forEach(b=>b.c.onchange=sync);
+ all.onchange=()=>{for(const b of boxes)if(!b.l.hidden)b.c.checked=all.checked;sync();};
+ search.oninput=()=>{const q=search.value.trim().toUpperCase();for(const b of boxes)b.l.hidden=!!q&&!b.n.toUpperCase().includes(q);sync();};
+ const row=node('div',null,'flex');row.append(btn('OK',()=>{hiddenItems.clear();for(const b of boxes)if(!b.c.checked)hiddenItems.add(b.n);closeFilter();updateFilterBtn();bomRows();},'primary'),btn('Hủy',closeFilter),btn('Bỏ lọc',()=>{hiddenItems.clear();closeFilter();updateFilterBtn();bomRows();}));
+ pop.append(search,allL,list,row);sync();document.body.append(pop);filterPop=pop;
+ const r=$('itemFilterBtn').getBoundingClientRect();pop.style.left=Math.max(6,Math.min(r.left,window.innerWidth-260))+'px';pop.style.top=Math.min(r.bottom+4,window.innerHeight-360)+'px';search.focus?.();
+}
+function updateFilterBtn(){const b=$('itemFilterBtn');b.classList.toggle('on',hiddenItems.size>0);b.title=hiddenItems.size?'Đang ẩn '+hiddenItems.size+' item':'Lọc ITEM';}
+document.addEventListener('click',e=>{if(filterPop&&!filterPop.contains(e.target)&&e.target.id!=='itemFilterBtn')closeFilter();});
+// Copy table as tab-separated text for Excel.
+$('copyRes').onclick=async()=>{const rows=bomData().map(r=>r.map(x=>x==null?'':typeof x==='number'?inchText(x):String(x)).join('\t')).join('\r\n');
+ try{await navigator.clipboard.writeText(rows);msg('Đã copy bảng kết quả. Dán vào Excel bằng Ctrl+V.');}
+ catch{const t=node('textarea');t.value=rows;document.body.append(t);t.select();document.execCommand('copy');t.remove();msg('Đã copy bảng kết quả.');}};
+// Quick-add formula bar.
+function calcRun(){const raw=$('calc').value.trim(),out=$('calcOut');out.classList.remove('err');
+ if(!raw||raw==='='){out.textContent='';return;}
+ const s=raw.replace(/^=/,'').replace(/,/g,'.').replace(/[×xX]/g,'*').replace(/[÷:]/g,'/');
+ if(!/^[\d.+\-*/()\s]+$/.test(s)){out.textContent='Lỗi công thức';out.classList.add('err');return;}
+ try{const v=Function('"use strict";return ('+s+')')();if(typeof v!=='number'||!Number.isFinite(v))throw 0;out.textContent='= '+fmt(v);}catch{out.textContent='Lỗi công thức';out.classList.add('err');}}
+function calcAdd(v){const c=$('calc'),t=c.value.trim();c.value=t&&t!=='='?t+'+'+v:'='+v;calcRun();}
+$('calc').addEventListener('input',calcRun);$('calcClear').onclick=()=>{$('calc').value='';calcRun();};
+$('bomBody').addEventListener('click',e=>{const el=e.target.closest?.('[data-v]');if(el)calcAdd(el.dataset.v);});
+$('measureTotal').classList.add('measureTotal');$('measureTotal').title='Bấm để đưa tổng đo vào thanh cộng nhanh';$('measureTotal').onclick=()=>{const n=measureLen();if(n>0&&doc)calcAdd(inchText(n/doc.unit));};
+function rawRows(){const h=$('rawRows');h.replaceChildren();if(!records.length){const c=h.insertRow().insertCell();c.colSpan=9;c.textContent='Chưa lưu số đo gốc.';}for(const r of records){const row=h.insertRow();r.forEach((x,i)=>row.insertCell().textContent=i>=4&&i<=6?fmt(x):x??'—');row.insertCell().append(btn('Xóa',()=>{records.splice(records.indexOf(r),1);rawRows();}));}$('rawExport').disabled=!records.length;}
+function saveRaw(m){if(!ok()||m&&measureLen()<=0||!m&&!sel)return;const b=sel?box(sel):null,u=doc.unit;records.push([`${doc.name} / M${page()}`,doc.itemName,sel?pname(sel):'',m?($('measureMode').value==='contour'?'Dọc đường bao':'Nối thẳng nhiều điểm'):'Bao xoay',m?measureLen()/u:b.l/u,m?null:b.w/u,!m&&sel.closed?sel.cum.at(-1)/u:null,m?null:edges(sel).length]);rawRows();}$('rawPart').onclick=()=>saveRaw(false);$('rawMeasure').onclick=()=>saveRaw(true);$('rawExport').onclick=()=>download('HPGL_Measurements_Inch.csv',[['File / marker','Item','Part','Method','Length (in)','Width (in)','Perimeter (in)','Edges'],...records]);
+head();fileRows();bomRows();rawRows();refresh();new ResizeObserver(paint).observe(cv);
+
+</script></body></html>
